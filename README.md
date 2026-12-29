@@ -98,5 +98,3 @@ substitua o bloco acima pelos cards clicáveis em duas colunas:
 <img src="profile/footer.svg" width="100%" alt="Obrigado pela visita — Kauã Morera Baldin" />
 
 </div>
-
-<sub>Os SVGs fixos deste perfil são gerados por <code>profile/gen_assets.py</code> (a partir de <code>profile/content.py</code>). As estatísticas são atualizadas automaticamente todos os dias por <code>profile/gen_stats.py</code> no GitHub Actions.</sub>
