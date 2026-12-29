@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="170" viewBox="0 0 880 170" role="img" aria-labelledby="t">
+<title id="t">Linguagens mais usadas no GitHub</title>
+<style>
+  text { font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, 'SFMono-Regular', monospace; }
+  
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs>
+  <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020B1F"/>
+    <stop offset="0.38" stop-color="#1D4ED8"/>
+    <stop offset="0.74" stop-color="#1E3A8A"/>
+    <stop offset="1" stop-color="#0284C7"/>
+  </linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3B82F6"/>
+    <stop offset="1" stop-color="#38BDF8"/>
+  </linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="879" height="169" rx="14" fill="#10141C" stroke="#D7E2EA" stroke-opacity="0.14"/>
+<text class="mono" x="32" y="40" font-size="13" fill="#5B6676"><tspan fill="#38BDF8">$</tspan> linguagens mais usadas</text>
+<rect x="32" y="64" width="816" height="12" rx="6" fill="#161C28"/>
+<text x="32" y="114" font-size="14" fill="#8B98A8">Aguardando repositórios com código detectado pelo GitHub para compor o gráfico.</text>
+</svg>

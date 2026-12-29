@@ -1,0 +1,324 @@
+"""Gera os SVGs fixos do perfil: cabeçalho, títulos, sobre, serviços, projetos e rodapé.
+
+Execute sempre que alterar textos ou projetos em profile/content.py:
+
+    python profile/gen_assets.py
+
+Os cards dinâmicos de atividade ficam em profile/gen_stats.py e são atualizados
+automaticamente todos os dias pelo GitHub Actions.
+"""
+
+from content import (
+    ABOUT,
+    FOOTER_LEFT,
+    FOOTER_RIGHT,
+    HIGHLIGHTS,
+    INITIALS,
+    NAME,
+    PLACE,
+    PROJECTS,
+    PROJECTS_EMPTY_BADGE,
+    PROJECTS_EMPTY_DESC,
+    PROJECTS_EMPTY_TITLE,
+    ROLE,
+    SERVICES,
+    TAGLINE,
+    TITLES,
+)
+from theme import (
+    BLUE,
+    BLUE_LIGHT,
+    BORDER,
+    CARD,
+    CARD_2,
+    CYAN,
+    DIM,
+    INK,
+    MIST,
+    MUTED,
+    NAVY,
+    WIDTH,
+    card_frame,
+    esc,
+    gradient_defs,
+    svg,
+    text_width,
+    wrap,
+    write,
+)
+
+
+def monogram_badge() -> str:
+    """Monograma vetorial KM em estilo clean com anel gradiente azul/ciano."""
+    return f"""<g class="fade" transform="translate(52, 54)">
+  <rect x="0" y="0" width="142" height="142" rx="28" fill="{CARD}" stroke="url(#line)" stroke-width="1.5" stroke-opacity="0.7"/>
+  <rect x="8" y="8" width="126" height="126" rx="22" fill="{INK}" fill-opacity="0.88" stroke="{BORDER}" stroke-opacity="0.08"/>
+  <circle cx="114" cy="28" r="4" fill="{CYAN}" opacity="0.9"/>
+  <circle cx="100" cy="28" r="3" fill="{BLUE_LIGHT}" opacity="0.55"/>
+  <text x="71" y="90" font-size="52" font-weight="800" fill="{MIST}" text-anchor="middle" letter-spacing="-2">{esc(INITIALS)}</text>
+  <rect x="42" y="104" width="58" height="3" rx="1.5" fill="url(#line)"/>
+  <text class="mono" x="71" y="122" font-size="9.5" fill="{DIM}" text-anchor="middle" letter-spacing="1.2">PROTHEUS · DEV</text>
+</g>"""
+
+
+def header() -> str:
+    w, h = WIDTH, 250
+    style = """
+  .blob-a { animation: drift-a 14s ease-in-out infinite alternate; }
+  .blob-b { animation: drift-b 18s ease-in-out infinite alternate; }
+  .bar { animation: grow 1.6s cubic-bezier(.2,.8,.2,1) both .3s; transform-origin: 0 0; }
+  .fade { animation: fade .9s ease-out both; }
+  .fade-2 { animation: fade .9s ease-out both .25s; }
+  .fade-3 { animation: fade .9s ease-out both .5s; }
+  .cursor { animation: blink 1.1s steps(1) infinite; }
+  @keyframes drift-a { from { transform: translate(0,0); } to { transform: translate(85px,28px); } }
+  @keyframes drift-b { from { transform: translate(0,0); } to { transform: translate(-105px,-18px); } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes blink { 50% { opacity: 0; } }
+"""
+    tx = 232
+    body = f"""{gradient_defs()}
+<defs>
+  <clipPath id="frame"><rect width="{w}" height="{h}" rx="18"/></clipPath>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="48"/></filter>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+    <path d="M28 0H0V28" fill="none" stroke="{BORDER}" stroke-opacity="0.05"/>
+  </pattern>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="{w}" height="{h}" fill="{INK}"/>
+  <rect width="{w}" height="{h}" fill="url(#grid)"/>
+  <g filter="url(#blur)">
+    <circle class="blob-a" cx="620" cy="36" r="122" fill="{BLUE}" opacity="0.52"/>
+    <circle class="blob-b" cx="815" cy="220" r="112" fill="{CYAN}" opacity="0.28"/>
+    <circle cx="120" cy="215" r="85" fill="{NAVY}" opacity="0.35"/>
+  </g>
+</g>
+<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{BORDER}" stroke-opacity="0.14"/>
+{monogram_badge()}
+<g class="fade-2">
+  <text x="{tx}" y="94" font-size="42" font-weight="700" fill="{MIST}" letter-spacing="-0.6">{esc(NAME)}</text>
+  <text x="{tx + 2}" y="130" font-size="20" font-weight="600" fill="url(#line)">{esc(ROLE)}</text>
+  <rect class="bar" x="{tx + 2}" y="144" width="132" height="3" rx="1.5" fill="url(#line)"/>
+</g>
+<g class="fade-3">
+  <text x="{tx + 2}" y="176" font-size="15.5" fill="{MUTED}">{esc(TAGLINE)}</text>
+  <text class="mono" x="{tx + 2}" y="204" font-size="13" fill="{DIM}"><tspan fill="{CYAN}">~</tspan> {esc(PLACE)}<tspan class="cursor" fill="{CYAN}"> ▍</tspan></text>
+</g>"""
+    return svg(w, h, body, f"{NAME} — {ROLE}. {TAGLINE}.", style)
+
+
+def title(number: str, label: str) -> str:
+    w, h = WIDTH, 54
+    label_w = text_width(label, 22) + 12
+    start = min(66 + label_w + 18, w - 90)
+    style = """
+  .title-text { fill: #D7E2EA; }
+  .title-rule { fill: #D7E2EA; fill-opacity: 0.14; }
+  @media (prefers-color-scheme: light) {
+    .title-text { fill: #0F172A; }
+    .title-rule { fill: #0F172A; fill-opacity: 0.14; }
+  }
+"""
+    body = f"""{gradient_defs()}
+<text class="mono" x="2" y="35" font-size="15" font-weight="600" fill="{BLUE_LIGHT}">{esc(number)} /</text>
+<text class="title-text" x="62" y="36" font-size="22" font-weight="600">{esc(label)}</text>
+<rect class="title-rule" x="{start:.0f}" y="28" width="{w - start - 2:.0f}" height="1"/>
+<rect x="{start:.0f}" y="27.5" width="64" height="2" rx="1" fill="url(#line)"/>"""
+    return svg(w, h, body, f"{number} / {label}", style)
+
+
+def check_icon(x: float, y: float) -> str:
+    return (
+        f'<circle cx="{x}" cy="{y}" r="9" fill="{BLUE}" fill-opacity="0.18" stroke="{BLUE_LIGHT}" stroke-opacity="0.6"/>'
+        f'<path d="M{x - 4} {y} l3 3 l5 -6" fill="none" stroke="{CYAN}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def about_card() -> str:
+    w = WIDTH
+    left_w = 460
+    lines = wrap(ABOUT, 15.5, left_w)
+    h = max(72 + len(lines) * 26 + 28, 214)
+    text = "".join(
+        f'<text x="32" y="{78 + i * 26}" font-size="15.5" fill="{MIST}" fill-opacity="0.92">{esc(line)}</text>'
+        for i, line in enumerate(lines)
+    )
+    hx = 32 + left_w + 40
+    items = "".join(
+        f'{check_icon(hx + 9, 82 + i * 40)}'
+        f'<text x="{hx + 28}" y="{87 + i * 40}" font-size="14" fill="{MIST}">{esc(item)}</text>'
+        for i, item in enumerate(HIGHLIGHTS)
+    )
+    body = f"""{gradient_defs()}
+{card_frame(w, h)}
+<text class="mono" x="32" y="42" font-size="13" fill="{DIM}"><tspan fill="{CYAN}">$</tspan> whoami</text>
+{text}
+<rect x="{hx - 22}" y="54" width="1" height="{h - 86}" fill="{BORDER}" fill-opacity="0.12"/>
+<text class="mono" x="{hx}" y="42" font-size="13" fill="{DIM}"><tspan fill="{CYAN}">$</tspan> foco atual</text>
+{items}"""
+    return svg(w, h, body, ABOUT + " " + ". ".join(HIGHLIGHTS) + ".")
+
+
+def service_icon(kind: str, x: float, y: float) -> str:
+    s = f'fill="none" stroke="{CYAN}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
+    shapes = {
+        "erp": (
+            f'<polygon points="{x + 13},{y + 1} {x + 25},{y + 7} {x + 13},{y + 13} {x + 1},{y + 7}" {s}/>'
+            f'<path d="M{x + 1} {y + 13}l12 6 12-6M{x + 1} {y + 19}l12 6 12-6" {s}/>'
+        ),
+        "data": (
+            f'<ellipse cx="{x + 13}" cy="{y + 5}" rx="11" ry="4" {s}/>'
+            f'<path d="M{x + 2} {y + 5}v14c0 2.2 4.9 4 11 4s11-1.8 11-4V{y + 5}" {s}/>'
+            f'<path d="M{x + 2} {y + 12}c0 2.2 4.9 4 11 4s11-1.8 11-4" {s}/>'
+        ),
+        "web": (
+            f'<rect x="{x}" y="{y + 2}" width="26" height="20" rx="3" {s}/>'
+            f'<path d="M{x} {y + 8}h26" {s}/>'
+            f'<circle cx="{x + 4.5}" cy="{y + 5}" r="0.9" fill="{CYAN}"/>'
+            f'<circle cx="{x + 8}" cy="{y + 5}" r="0.9" fill="{CYAN}"/>'
+            f'<path d="M{x + 9} {y + 13}l-3 2.5 3 2.5M{x + 17} {y + 13}l3 2.5-3 2.5" {s}/>'
+        ),
+        "auto": (
+            f'<path d="M{x + 15} {y + 1}L{x + 5} {y + 14}h8l-2 10 10-13h-8z" {s}/>'
+        ),
+    }
+    return shapes[kind]
+
+
+def services_card() -> str:
+    w, h = WIDTH, 232
+    cw, ch = (w - 48) / 2, 92
+    parts = []
+    for i, (icon, name, text) in enumerate(SERVICES):
+        x = 24 + (i % 2) * cw
+        y = 24 + (i // 2) * ch
+        lines = wrap(text, 14.5, cw - 108)
+        desc = "".join(
+            f'<text x="{x + 82}" y="{y + 52 + j * 19}" font-size="14.5" fill="{MUTED}">{esc(line)}</text>'
+            for j, line in enumerate(lines)
+        )
+        parts.append(
+            f"""
+<rect x="{x + 14}" y="{y + 12}" width="50" height="50" rx="12" fill="{BLUE}" fill-opacity="0.14" stroke="{BLUE_LIGHT}" stroke-opacity="0.35"/>
+{service_icon(icon, x + 26, y + 25)}
+<text x="{x + 82}" y="{y + 30}" font-size="17" font-weight="600" fill="{MIST}">{esc(name)}</text>
+{desc}"""
+        )
+    grid = (
+        f'<rect x="{w / 2:.0f}" y="34" width="1" height="{h - 68}" fill="{BORDER}" fill-opacity="0.1"/>'
+        f'<rect x="38" y="{h / 2:.0f}" width="{w - 76}" height="1" fill="{BORDER}" fill-opacity="0.1"/>'
+    )
+    body = f"{card_frame(w, h)}\n{grid}" + "".join(parts)
+    alt = "; ".join(f"{n}: {t}" for _, n, t in SERVICES)
+    return svg(w, h, body, alt)
+
+
+def chip(x: float, y: float, label: str) -> tuple[str, float]:
+    cw = text_width(label, 11.5) * 1.08 + 18
+    return (
+        f'<rect x="{x}" y="{y}" width="{cw:.1f}" height="22" rx="11" fill="{CARD_2}" stroke="{BORDER}" stroke-opacity="0.16"/>'
+        f'<text class="mono" x="{x + cw / 2:.1f}" y="{y + 15}" font-size="11.5" fill="{MIST}" fill-opacity="0.85" text-anchor="middle">{esc(label)}</text>',
+        cw,
+    )
+
+
+def project_card(tag: str, name: str, desc: str, stack: list[str], badge: str) -> str:
+    w, h = 434, 214
+    lines = wrap(desc, 13.5, w - 56)[:3]
+    desc_svg = "".join(
+        f'<text x="26" y="{98 + i * 20}" font-size="13.5" fill="{MUTED}">{esc(line)}</text>'
+        for i, line in enumerate(lines)
+    )
+    chips, x = [], 26.0
+    for item in stack:
+        c, cw = chip(x, h - 44, item)
+        chips.append(c)
+        x += cw + 8
+    bw = text_width(badge, 10.5) * 1.18 + 30
+    live = badge not in {"VÍDEO", "PRIVADO", "EM BREVE"}
+    dot = CYAN if live else BLUE_LIGHT
+    style = ".pulse { animation: pulse 2.2s ease-in-out infinite; } @keyframes pulse { 50% { opacity: .25; } }"
+    body = f"""{gradient_defs()}
+<clipPath id="round"><rect width="{w}" height="{h}" rx="14"/></clipPath>
+{card_frame(w, h)}
+<rect x="0" y="0" width="{w}" height="3" fill="url(#line)" opacity="0.85" clip-path="url(#round)"/>
+<text class="mono" x="26" y="38" font-size="11.5" fill="{CYAN}" letter-spacing="0.4">{esc(tag.upper())}</text>
+<rect x="{w - 24 - bw:.1f}" y="22" width="{bw:.1f}" height="24" rx="12" fill="{BLUE}" fill-opacity="0.16" stroke="{BLUE_LIGHT}" stroke-opacity="0.45"/>
+<circle class="{'pulse' if live else ''}" cx="{w - 24 - bw + 13:.1f}" cy="34" r="3.5" fill="{dot}"/>
+<text class="mono" x="{w - 24 - bw + 22:.1f}" y="38" font-size="10.5" font-weight="700" fill="{MIST}">{esc(badge)}</text>
+<text x="26" y="72" font-size="22" font-weight="700" fill="{MIST}">{esc(name)}</text>
+<text x="{w - 30}" y="72" font-size="18" fill="{DIM}" text-anchor="end">↗</text>
+{desc_svg}
+{''.join(chips)}"""
+    return svg(w, h, body, f"{name}: {desc} Tecnologias: {', '.join(stack)}.", style)
+
+
+def projects_empty_card() -> str:
+    """Card limpo exibido enquanto PROJECTS estiver vazio."""
+    w, h = WIDTH, 146
+    lines = wrap(PROJECTS_EMPTY_DESC, 14.5, w - 160)
+    desc_svg = "".join(
+        f'<text x="32" y="{94 + i * 21}" font-size="14.5" fill="{MUTED}">{esc(line)}</text>'
+        for i, line in enumerate(lines)
+    )
+    bw = text_width(PROJECTS_EMPTY_BADGE, 10.5) * 1.18 + 32
+    style = ".pulse { animation: pulse 2.4s ease-in-out infinite; } @keyframes pulse { 50% { opacity: .25; } }"
+    body = f"""{gradient_defs()}
+<clipPath id="empty-round"><rect width="{w}" height="{h}" rx="14"/></clipPath>
+{card_frame(w, h)}
+<rect x="0" y="0" width="{w}" height="3" fill="url(#line)" opacity="0.75" clip-path="url(#empty-round)"/>
+<text class="mono" x="32" y="38" font-size="12.5" fill="{DIM}"><tspan fill="{CYAN}">$</tspan> ls ./projetos</text>
+<rect x="{w - 32 - bw:.1f}" y="22" width="{bw:.1f}" height="24" rx="12" fill="{BLUE}" fill-opacity="0.16" stroke="{BLUE_LIGHT}" stroke-opacity="0.45"/>
+<circle class="pulse" cx="{w - 32 - bw + 13:.1f}" cy="34" r="3.5" fill="{CYAN}"/>
+<text class="mono" x="{w - 32 - bw + 23:.1f}" y="38" font-size="10.5" font-weight="700" fill="{MIST}">{esc(PROJECTS_EMPTY_BADGE)}</text>
+<text x="32" y="68" font-size="20" font-weight="700" fill="{MIST}">{esc(PROJECTS_EMPTY_TITLE)}</text>
+<text x="{w - 34}" y="68" font-size="18" fill="{DIM}" text-anchor="end">↗</text>
+{desc_svg}"""
+    return svg(w, h, body, f"{PROJECTS_EMPTY_TITLE}. {PROJECTS_EMPTY_DESC}", style)
+
+
+def footer() -> str:
+    w, h = WIDTH, 86
+    style = """
+  .sweep { animation: sweep 6s linear infinite; }
+  .footer-rule { fill: #D7E2EA; fill-opacity: 0.14; }
+  .footer-text { fill: #8B98A8; }
+  @media (prefers-color-scheme: light) {
+    .footer-rule { fill: #0F172A; fill-opacity: 0.14; }
+    .footer-text { fill: #475569; }
+  }
+  @keyframes sweep { from { transform: translateX(-200px); } to { transform: translateX(1080px); } }
+"""
+    body = f"""{gradient_defs()}
+<defs>
+  <linearGradient id="glow" x1="0" x2="1">
+    <stop offset="0" stop-color="{CYAN}" stop-opacity="0"/>
+    <stop offset=".5" stop-color="{CYAN}"/>
+    <stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<rect class="footer-rule" x="0" y="20" width="{w}" height="1"/>
+<rect class="sweep" x="0" y="19.5" width="180" height="2" fill="url(#glow)"/>
+<text class="footer-text" x="{w / 2}" y="58" font-size="15" text-anchor="middle">{esc(FOOTER_LEFT)} <tspan fill="{CYAN}">·</tspan> {esc(FOOTER_RIGHT)}</text>"""
+    return svg(w, h, body, f"{FOOTER_LEFT} · {FOOTER_RIGHT}", style)
+
+
+def main() -> None:
+    print("Gerando SVGs fixos do perfil:")
+    write("header.svg", header())
+    for key, number, label in TITLES:
+        write(f"title-{key}.svg", title(number, label))
+    write("about.svg", about_card())
+    write("services.svg", services_card())
+    if PROJECTS:
+        for key, tag, name, desc, stack, badge in PROJECTS:
+            write(f"project-{key}.svg", project_card(tag, name, desc, stack, badge))
+    else:
+        write("projects-empty.svg", projects_empty_card())
+    write("footer.svg", footer())
+
+
+if __name__ == "__main__":
+    main()

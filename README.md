@@ -1,90 +1,102 @@
-<h1 align="center">Kaua Morera Baldin</h1>
+<div align="center">
 
-- Sou estudante de Desenvolvimento de Sistemas no Centro Universitário da Serra Gaúcha (FSG), na modalidade EAD, com interesse em desenvolvimento de software e familiaridade com Programação Orientada a Objetos, Estruturas de Dados e Lógica de Programação. Durante a graduação, venho desenvolvendo conhecimentos em Algoritmos e Programação, Engenharia de Software, Gestão Ágil de Projetos, Redes de Computadores e desenvolvimento de aplicações, buscando aprimorar minha capacidade de criar soluções tecnológicas eficientes para diferentes necessidades.
+<img src="profile/header.svg" width="100%" alt="Kauã Morera Baldin, Desenvolvedor TOTVS Protheus e Software. ADVPL, TLPP, SQL, Angular, PO UI, integrações e automação." />
 
-- Sou estudante de Desenvolvimento de Sistemas no Centro Universitário da Serra Gaúcha (FSG), na modalidade EAD, com interesse em desenvolvimento de software e familiaridade com Programação Orientada a Objetos, Estruturas de Dados e Lógica de Programação. Durante a graduação, venho desenvolvendo conhecimentos em Algoritmos e Programação, Engenharia de Software, Gestão Ágil de Projetos, Redes de Computadores e desenvolvimento de aplicações, buscando aprimorar minha capacidade de criar soluções tecnológicas eficientes para diferentes necessidades.
+<br/>
 
-- Atualmente, trabalho na área de Tecnologia da Informação, atuando com o ERP TOTVS Protheus no desenvolvimento e customização de soluções para atender às necessidades do negócio. Minha atuação envolve desenvolvimento em ADVPL e TLPP, consultas e manipulação de dados com SQL, manutenção e evolução de rotinas do sistema, criação e ajustes de relatórios e integração entre diferentes processos do ERP.
+<a href="https://www.linkedin.com/in/kauamorera"><img src="https://img.shields.io/badge/LINKEDIN-1D4ED8?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="https://www.instagram.com/kauabaaldin/"><img src="https://img.shields.io/badge/INSTAGRAM-1E3A8A?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
+<a href="https://github.com/kauamorera?tab=repositories"><img src="https://img.shields.io/badge/REPOSITÓRIOS-0F172A?style=for-the-badge&logo=github&logoColor=white" alt="Repositórios" /></a>
 
-- Na área de tecnologia, possuo conhecimentos em ADVPL, TLPP, Angular, PO UI, MySQL, JavaScript, HTML e CSS, além de experiência com projetos acadêmicos e pessoais, automação de tarefas, análise de dados e desenvolvimento de sistemas.
+</div>
 
-<!-- <p align="center">
-  <a href="https://wilsondebus.github.io/Portfolio/">
-    <img
-      height="70"
-      src="https://img.shields.io/badge/VISITAR%20PORTFÓLIO-006DAC?style=for-the-badge&logo=googlechrome&logoColor=white"
-      alt="Visitar Portfólio"
-    >
-  </a>
-</p> -->
-
-## 💻 Minha Stack:
-
-### 👨‍💻 Linguagens de Programação
-
-<p align="left">
-<p>
-  <img height="50" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg" />
-  <img height="50" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" />
-  <img height="50" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" />
-</p>
-
-**ADVPL** • **TLPP** • **PRW**
-
-### ⚙️ Frameworks e Bibliotecas
-
-<p align="left">
-<p>
-  <img height="50" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" />
-</p>
-
-**PO UI**
-
-### 🗄️ Bancos de Dados
-
-<p align="left">
-<p>
-  <img height="50" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" />
-  <img height="50" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg" />
-</p>
-
-**SQL**
-
-### 🧰 IDEs e Ambientes de Desenvolvimento
-
-<p align="left">
-<p>
-  <img height="50" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" />
-</p>
-
-### 🔀 Controle de Versão e Colaboração
-
-<p align="left">
-<p>
-  <img height="50" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" />
-  <img height="50" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" />
-</p>
-
----
-
-## 📫 Contatos
-
-<p align="left">
-  <a href="https://www.linkedin.com/in/kauamorera">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="https://www.instagram.com/kauabaaldin/">
-    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" />
-  </a>
-</p>
-
----
-
-## 📊 GitHub Stats
+## <img src="profile/title-about.svg" width="880" alt="01 / Sobre" />
 
 <p align="center">
-  <img src="./profile/stats.svg" width="48%" />
-  <img src="./profile/top-langs.svg" width="48%" />
+  <img src="profile/about.svg" width="880" alt="Estudante de Desenvolvimento de Sistemas na FSG (EAD) e profissional de TI em Caxias do Sul (RS), atuando com ERP TOTVS Protheus, ADVPL, TLPP, SQL, Angular e PO UI." />
 </p>
 
----
+## <img src="profile/title-services.svg" width="880" alt="02 / O que eu faço" />
+
+<p align="center">
+  <img src="profile/services.svg" width="880" alt="TOTVS Protheus (ADVPL e TLPP), banco de dados e relatórios SQL, aplicações web e PO UI, integrações e automação." />
+</p>
+
+## <img src="profile/title-projects.svg" width="880" alt="03 / Projetos em destaque" />
+
+<p align="center">
+  <a href="https://github.com/kauamorera?tab=repositories"><img src="profile/projects-empty.svg" width="880" alt="Projetos em destaque em breve" /></a>
+</p>
+
+<!--
+Quando adicionar projetos em profile/content.py e rodar `python profile/gen_assets.py`,
+substitua o bloco acima pelos cards clicáveis em duas colunas:
+
+<p align="center">
+  <a href="https://github.com/kauamorera/seu-projeto-1"><img src="profile/project-seu-projeto-1.svg" width="49%" alt="Nome do Projeto 1" /></a>
+  <a href="https://github.com/kauamorera/seu-projeto-2"><img src="profile/project-seu-projeto-2.svg" width="49%" alt="Nome do Projeto 2" /></a>
+</p>
+
+<p align="center"><sub>Clique em um card para abrir o repositório ou a demonstração do projeto.</sub></p>
+-->
+
+## <img src="profile/title-more.svg" width="880" alt="04 / Outros projetos e estudos" />
+
+<p align="center"><sub>Em breve — novos estudos, automações e experimentos serão listados aqui.</sub></p>
+
+<!--
+| Projeto | O que é | Tecnologias |
+| --- | --- | --- |
+| [Nome do Projeto](https://github.com/kauamorera/nome-do-projeto) | Descrição curta do projeto | ADVPL · TLPP · SQL |
+-->
+
+## <img src="profile/title-stack.svg" width="880" alt="05 / Tecnologias" />
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=js,html,css,angular,postgres,mysql,git,github,vscode&theme=dark&perline=9" alt="JavaScript, HTML5, CSS3, Angular, PostgreSQL, MySQL, Git, GitHub e VS Code" />
+</p>
+
+◆ **ERP TOTVS PROTHEUS**<br>
+<kbd>ADVPL</kbd> <kbd>TLPP</kbd> <kbd>PRW</kbd> <kbd>PO UI</kbd> <kbd>Relatórios &amp; Rotinas</kbd> <kbd>Integrações ERP</kbd>
+
+◆ **LINGUAGENS E FRONT-END**<br>
+<kbd>JavaScript</kbd> <kbd>HTML5</kbd> <kbd>CSS3</kbd> <kbd>Angular</kbd> <kbd>SQL</kbd>
+
+◆ **BANCOS DE DADOS**<br>
+<kbd>SQL Server</kbd> <kbd>PostgreSQL</kbd> <kbd>MySQL</kbd>
+
+◆ **FERRAMENTAS E VERSIONAMENTO**<br>
+<kbd>VS Code</kbd> <kbd>Git</kbd> <kbd>GitHub</kbd> <kbd>GitHub Actions</kbd>
+
+## <img src="profile/title-stats.svg" width="880" alt="06 / Atividade" />
+
+<p align="center">
+  <img src="profile/stats.svg" width="880" alt="Estatísticas do GitHub" />
+</p>
+<p align="center">
+  <img src="profile/langs.svg" width="880" alt="Linguagens mais usadas" />
+</p>
+<p align="center">
+  <img src="profile/heatmap.svg" width="880" alt="Contribuições no último ano" />
+</p>
+<p align="center">
+  <img src="profile/heatmap-3d.svg" width="880" alt="Contribuições no último ano em 3D" />
+</p>
+
+## <img src="profile/title-contact.svg" width="880" alt="07 / Contato" />
+
+<div align="center">
+
+<p><em>Aberto a conexões, troca de experiências e oportunidades na área de desenvolvimento e ERP TOTVS Protheus.</em></p>
+
+<a href="https://www.linkedin.com/in/kauamorera">LinkedIn</a> ·
+<a href="https://www.instagram.com/kauabaaldin/">Instagram</a> ·
+<a href="https://github.com/kauamorera?tab=repositories">Repositórios</a>
+
+<br/><br/>
+
+<img src="profile/footer.svg" width="100%" alt="Obrigado pela visita — Kauã Morera Baldin" />
+
+</div>
+
+<sub>Os SVGs fixos deste perfil são gerados por <code>profile/gen_assets.py</code> (a partir de <code>profile/content.py</code>). As estatísticas são atualizadas automaticamente todos os dias por <code>profile/gen_stats.py</code> no GitHub Actions.</sub>

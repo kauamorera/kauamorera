@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="86" viewBox="0 0 880 86" role="img" aria-labelledby="t">
+<title id="t">Obrigado pela visita · Kauã Morera Baldin · Caxias do Sul (RS)</title>
+<style>
+  text { font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, 'SFMono-Regular', monospace; }
+  
+  .sweep { animation: sweep 6s linear infinite; }
+  .footer-rule { fill: #D7E2EA; fill-opacity: 0.14; }
+  .footer-text { fill: #8B98A8; }
+  @media (prefers-color-scheme: light) {
+    .footer-rule { fill: #0F172A; fill-opacity: 0.14; }
+    .footer-text { fill: #475569; }
+  }
+  @keyframes sweep { from { transform: translateX(-200px); } to { transform: translateX(1080px); } }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs>
+  <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020B1F"/>
+    <stop offset="0.38" stop-color="#1D4ED8"/>
+    <stop offset="0.74" stop-color="#1E3A8A"/>
+    <stop offset="1" stop-color="#0284C7"/>
+  </linearGradient>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3B82F6"/>
+    <stop offset="1" stop-color="#38BDF8"/>
+  </linearGradient>
+</defs>
+<defs>
+  <linearGradient id="glow" x1="0" x2="1">
+    <stop offset="0" stop-color="#38BDF8" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#38BDF8"/>
+    <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<rect class="footer-rule" x="0" y="20" width="880" height="1"/>
+<rect class="sweep" x="0" y="19.5" width="180" height="2" fill="url(#glow)"/>
+<text class="footer-text" x="440.0" y="58" font-size="15" text-anchor="middle">Obrigado pela visita <tspan fill="#38BDF8">·</tspan> Kauã Morera Baldin · Caxias do Sul (RS)</text>
+</svg>

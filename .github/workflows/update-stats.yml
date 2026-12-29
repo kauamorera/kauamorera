@@ -1,0 +1,52 @@
+name: Atualizar estatísticas do perfil
+
+on:
+  schedule:
+    - cron: "15 6 * * *" # todo dia, por volta das 03h15 de Brasília
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "profile/gen_stats.py"
+      - "profile/theme.py"
+      - ".github/workflows/update-stats.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v7
+
+      - name: Configurar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Gerar cards de atividade com dados reais
+        env:
+          # Prioridade: METRICS_TOKEN -> GH_STATS_TOKEN (já existente) -> GITHUB_TOKEN (padrão)
+          # Para contar repositórios privados, use um PAT com escopos repo e read:user.
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python profile/gen_stats.py
+
+      - name: Salvar SVGs atualizados no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/stats.svg profile/langs.svg profile/heatmap.svg profile/heatmap-3d.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: atualizar estatísticas do perfil"
+            git push
+          fi
