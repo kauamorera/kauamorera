@@ -6,22 +6,22 @@
   
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
-<rect x="0.5" y="0.5" width="879" height="231" rx="14" fill="#10141C" stroke="#D7E2EA" stroke-opacity="0.14"/>
-<rect x="440" y="34" width="1" height="164" fill="#D7E2EA" fill-opacity="0.1"/><rect x="38" y="116" width="804" height="1" fill="#D7E2EA" fill-opacity="0.1"/>
-<rect x="38.0" y="36" width="50" height="50" rx="12" fill="#1D4ED8" fill-opacity="0.14" stroke="#3B82F6" stroke-opacity="0.35"/>
-<polygon points="63.0,50 75.0,56 63.0,62 51.0,56" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M51.0 62l12 6 12-6M51.0 68l12 6 12-6" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="106.0" y="54" font-size="17" font-weight="600" fill="#D7E2EA">TOTVS Protheus (ADVPL &amp; TLPP)</text>
-<text x="106.0" y="76" font-size="14.5" fill="#8B98A8">Desenvolvimento, customização e evolução</text><text x="106.0" y="95" font-size="14.5" fill="#8B98A8">de rotinas sob medida no ERP.</text>
-<rect x="454.0" y="36" width="50" height="50" rx="12" fill="#1D4ED8" fill-opacity="0.14" stroke="#3B82F6" stroke-opacity="0.35"/>
-<ellipse cx="479.0" cy="54" rx="11" ry="4" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M468.0 54v14c0 2.2 4.9 4 11 4s11-1.8 11-4V54" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M468.0 61c0 2.2 4.9 4 11 4s11-1.8 11-4" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="522.0" y="54" font-size="17" font-weight="600" fill="#D7E2EA">Banco de dados e relatórios</text>
-<text x="522.0" y="76" font-size="14.5" fill="#8B98A8">Consultas otimizadas em SQL, manipulação</text><text x="522.0" y="95" font-size="14.5" fill="#8B98A8">de dados e relatórios gerenciais.</text>
-<rect x="38.0" y="128" width="50" height="50" rx="12" fill="#1D4ED8" fill-opacity="0.14" stroke="#3B82F6" stroke-opacity="0.35"/>
-<rect x="50.0" y="143" width="26" height="20" rx="3" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50.0 149h26" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54.5" cy="146" r="0.9" fill="#38BDF8"/><circle cx="58.0" cy="146" r="0.9" fill="#38BDF8"/><path d="M59.0 154l-3 2.5 3 2.5M67.0 154l3 2.5-3 2.5" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="106.0" y="146" font-size="17" font-weight="600" fill="#D7E2EA">Aplicações web e PO UI</text>
-<text x="106.0" y="168" font-size="14.5" fill="#8B98A8">Interfaces limpas e funcionais com Angular,</text><text x="106.0" y="187" font-size="14.5" fill="#8B98A8">PO UI, JavaScript, HTML e CSS.</text>
-<rect x="454.0" y="128" width="50" height="50" rx="12" fill="#1D4ED8" fill-opacity="0.14" stroke="#3B82F6" stroke-opacity="0.35"/>
-<path d="M481.0 142L471.0 155h8l-2 10 10-13h-8z" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="522.0" y="146" font-size="17" font-weight="600" fill="#D7E2EA">Integrações e automação</text>
-<text x="522.0" y="168" font-size="14.5" fill="#8B98A8">Conexão entre processos do ERP e</text><text x="522.0" y="187" font-size="14.5" fill="#8B98A8">automação para eliminar tarefas manuais.</text>
+<rect x="0.5" y="0.5" width="879" height="231" rx="14" fill="#171717" stroke="#545454" stroke-opacity="0.55"/>
+<rect x="440" y="34" width="1" height="164" fill="#545454" fill-opacity="0.4"/><rect x="38" y="116" width="804" height="1" fill="#545454" fill-opacity="0.4"/>
+<rect x="38.0" y="36" width="50" height="50" rx="12" fill="#242424" stroke="#FFDA00" stroke-opacity="0.4"/>
+<polygon points="63.0,50 75.0,56 63.0,62 51.0,56" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M51.0 62l12 6 12-6M51.0 68l12 6 12-6" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="106.0" y="54" font-size="17" font-weight="600" fill="#F2F2F2">TOTVS Protheus (ADVPL &amp; TLPP)</text>
+<text x="106.0" y="76" font-size="14.5" fill="#BABABA">Desenvolvimento, customização e evolução</text><text x="106.0" y="95" font-size="14.5" fill="#BABABA">de rotinas sob medida no ERP.</text>
+<rect x="454.0" y="36" width="50" height="50" rx="12" fill="#242424" stroke="#FFDA00" stroke-opacity="0.4"/>
+<ellipse cx="479.0" cy="54" rx="11" ry="4" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M468.0 54v14c0 2.2 4.9 4 11 4s11-1.8 11-4V54" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M468.0 61c0 2.2 4.9 4 11 4s11-1.8 11-4" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="522.0" y="54" font-size="17" font-weight="600" fill="#F2F2F2">Banco de dados e relatórios</text>
+<text x="522.0" y="76" font-size="14.5" fill="#BABABA">Consultas otimizadas em SQL, manipulação</text><text x="522.0" y="95" font-size="14.5" fill="#BABABA">de dados e relatórios gerenciais.</text>
+<rect x="38.0" y="128" width="50" height="50" rx="12" fill="#242424" stroke="#FFDA00" stroke-opacity="0.4"/>
+<rect x="50.0" y="143" width="26" height="20" rx="3" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50.0 149h26" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54.5" cy="146" r="0.9" fill="#FFDA00"/><circle cx="58.0" cy="146" r="0.9" fill="#FFDA00"/><path d="M59.0 154l-3 2.5 3 2.5M67.0 154l3 2.5-3 2.5" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="106.0" y="146" font-size="17" font-weight="600" fill="#F2F2F2">Aplicações web e PO UI</text>
+<text x="106.0" y="168" font-size="14.5" fill="#BABABA">Interfaces limpas e funcionais com Angular,</text><text x="106.0" y="187" font-size="14.5" fill="#BABABA">PO UI, JavaScript, HTML e CSS.</text>
+<rect x="454.0" y="128" width="50" height="50" rx="12" fill="#242424" stroke="#FFDA00" stroke-opacity="0.4"/>
+<path d="M481.0 142L471.0 155h8l-2 10 10-13h-8z" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="522.0" y="146" font-size="17" font-weight="600" fill="#F2F2F2">Integrações e automação</text>
+<text x="522.0" y="168" font-size="14.5" fill="#BABABA">Conexão entre processos do ERP e</text><text x="522.0" y="187" font-size="14.5" fill="#BABABA">automação para eliminar tarefas manuais.</text>
 </svg>

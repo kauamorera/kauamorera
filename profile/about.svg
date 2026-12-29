@@ -8,20 +8,21 @@
 </style>
 <defs>
   <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#020B1F"/>
-    <stop offset="0.38" stop-color="#1D4ED8"/>
-    <stop offset="0.74" stop-color="#1E3A8A"/>
-    <stop offset="1" stop-color="#0284C7"/>
+    <stop offset="0" stop-color="#171717"/>
+    <stop offset="0.45" stop-color="#B89B00"/>
+    <stop offset="0.78" stop-color="#E0C000"/>
+    <stop offset="1" stop-color="#FFDA00"/>
   </linearGradient>
   <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#3B82F6"/>
-    <stop offset="1" stop-color="#38BDF8"/>
+    <stop offset="0" stop-color="#E0C000"/>
+    <stop offset="0.55" stop-color="#FFDA00"/>
+    <stop offset="1" stop-color="#FFE85C"/>
   </linearGradient>
 </defs>
-<rect x="0.5" y="0.5" width="879" height="255" rx="14" fill="#10141C" stroke="#D7E2EA" stroke-opacity="0.14"/>
-<text class="mono" x="32" y="42" font-size="13" fill="#5B6676"><tspan fill="#38BDF8">$</tspan> whoami</text>
-<text x="32" y="78" font-size="15.5" fill="#D7E2EA" fill-opacity="0.92">Estudante de Desenvolvimento de Sistemas na FSG (EAD) e</text><text x="32" y="104" font-size="15.5" fill="#D7E2EA" fill-opacity="0.92">profissional de TI em Caxias do Sul (RS), atuando com o ERP</text><text x="32" y="130" font-size="15.5" fill="#D7E2EA" fill-opacity="0.92">TOTVS Protheus. Desenvolvo e customizo rotinas em ADVPL e</text><text x="32" y="156" font-size="15.5" fill="#D7E2EA" fill-opacity="0.92">TLPP, consultas SQL, relatórios e integrações entre</text><text x="32" y="182" font-size="15.5" fill="#D7E2EA" fill-opacity="0.92">processos, além de explorar desenvolvimento web com</text><text x="32" y="208" font-size="15.5" fill="#D7E2EA" fill-opacity="0.92">Angular, PO UI e automação de tarefas.</text>
-<rect x="510" y="54" width="1" height="170" fill="#D7E2EA" fill-opacity="0.12"/>
-<text class="mono" x="532" y="42" font-size="13" fill="#5B6676"><tspan fill="#38BDF8">$</tspan> foco atual</text>
-<circle cx="541" cy="82" r="9" fill="#1D4ED8" fill-opacity="0.18" stroke="#3B82F6" stroke-opacity="0.6"/><path d="M537 82 l3 3 l5 -6" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="560" y="87" font-size="14" fill="#D7E2EA">Rotinas em ADVPL e TLPP no Protheus</text><circle cx="541" cy="122" r="9" fill="#1D4ED8" fill-opacity="0.18" stroke="#3B82F6" stroke-opacity="0.6"/><path d="M537 122 l3 3 l5 -6" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="560" y="127" font-size="14" fill="#D7E2EA">Consultas, dados e relatórios SQL</text><circle cx="541" cy="162" r="9" fill="#1D4ED8" fill-opacity="0.18" stroke="#3B82F6" stroke-opacity="0.6"/><path d="M537 162 l3 3 l5 -6" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="560" y="167" font-size="14" fill="#D7E2EA">Interfaces web com Angular e PO UI</text>
+<rect x="0.5" y="0.5" width="879" height="255" rx="14" fill="#171717" stroke="#545454" stroke-opacity="0.55"/>
+<text class="mono" x="32" y="42" font-size="13" fill="#8C8C8C"><tspan fill="#FFDA00">$</tspan> whoami</text>
+<text x="32" y="78" font-size="15.5" fill="#F2F2F2" fill-opacity="0.94">Estudante de Desenvolvimento de Sistemas na FSG (EAD) e</text><text x="32" y="104" font-size="15.5" fill="#F2F2F2" fill-opacity="0.94">profissional de TI em Caxias do Sul (RS), atuando com o ERP</text><text x="32" y="130" font-size="15.5" fill="#F2F2F2" fill-opacity="0.94">TOTVS Protheus. Desenvolvo e customizo rotinas em ADVPL e</text><text x="32" y="156" font-size="15.5" fill="#F2F2F2" fill-opacity="0.94">TLPP, consultas SQL, relatórios e integrações entre</text><text x="32" y="182" font-size="15.5" fill="#F2F2F2" fill-opacity="0.94">processos, além de explorar desenvolvimento web com</text><text x="32" y="208" font-size="15.5" fill="#F2F2F2" fill-opacity="0.94">Angular, PO UI e automação de tarefas.</text>
+<rect x="510" y="54" width="1" height="170" fill="#545454" fill-opacity="0.45"/>
+<text class="mono" x="532" y="42" font-size="13" fill="#8C8C8C"><tspan fill="#FFDA00">$</tspan> foco atual</text>
+<circle cx="541" cy="82" r="9" fill="#FFDA00" fill-opacity="0.14" stroke="#FFDA00" stroke-opacity="0.55"/><path d="M537 82 l3 3 l5 -6" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="560" y="87" font-size="14" fill="#F2F2F2">Rotinas em ADVPL e TLPP no Protheus</text><circle cx="541" cy="122" r="9" fill="#FFDA00" fill-opacity="0.14" stroke="#FFDA00" stroke-opacity="0.55"/><path d="M537 122 l3 3 l5 -6" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="560" y="127" font-size="14" fill="#F2F2F2">Consultas, dados e relatórios SQL</text><circle cx="541" cy="162" r="9" fill="#FFDA00" fill-opacity="0.14" stroke="#FFDA00" stroke-opacity="0.55"/><path d="M537 162 l3 3 l5 -6" fill="none" stroke="#FFDA00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="560" y="167" font-size="14" fill="#F2F2F2">Interfaces web com Angular e PO UI</text>
 </svg>

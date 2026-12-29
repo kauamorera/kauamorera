@@ -26,17 +26,17 @@ from content import (
     TITLES,
 )
 from theme import (
-    BLUE,
-    BLUE_LIGHT,
+    ACCENT,
+    ACCENT_DEEP,
+    ACCENT_HOVER,
     BORDER,
     CARD,
     CARD_2,
-    CYAN,
     DIM,
+    HEADER_BG,
     INK,
     MIST,
     MUTED,
-    NAVY,
     WIDTH,
     card_frame,
     esc,
@@ -49,12 +49,12 @@ from theme import (
 
 
 def monogram_badge() -> str:
-    """Monograma vetorial KM em estilo clean com anel gradiente azul/ciano."""
+    """Monograma vetorial KM em estilo carvão com destaque amarelo Guerra (#FFDA00)."""
     return f"""<g class="fade" transform="translate(52, 54)">
-  <rect x="0" y="0" width="142" height="142" rx="28" fill="{CARD}" stroke="url(#line)" stroke-width="1.5" stroke-opacity="0.7"/>
-  <rect x="8" y="8" width="126" height="126" rx="22" fill="{INK}" fill-opacity="0.88" stroke="{BORDER}" stroke-opacity="0.08"/>
-  <circle cx="114" cy="28" r="4" fill="{CYAN}" opacity="0.9"/>
-  <circle cx="100" cy="28" r="3" fill="{BLUE_LIGHT}" opacity="0.55"/>
+  <rect x="0" y="0" width="142" height="142" rx="28" fill="{CARD}" stroke="url(#line)" stroke-width="1.6" stroke-opacity="0.85"/>
+  <rect x="8" y="8" width="126" height="126" rx="22" fill="{INK}" fill-opacity="0.92" stroke="{BORDER}" stroke-opacity="0.35"/>
+  <circle cx="114" cy="28" r="4" fill="{ACCENT}" opacity="0.95"/>
+  <circle cx="100" cy="28" r="3" fill="{ACCENT_HOVER}" opacity="0.5"/>
   <text x="71" y="90" font-size="52" font-weight="800" fill="{MIST}" text-anchor="middle" letter-spacing="-2">{esc(INITIALS)}</text>
   <rect x="42" y="104" width="58" height="3" rx="1.5" fill="url(#line)"/>
   <text class="mono" x="71" y="122" font-size="9.5" fill="{DIM}" text-anchor="middle" letter-spacing="1.2">PROTHEUS · DEV</text>
@@ -81,21 +81,22 @@ def header() -> str:
     body = f"""{gradient_defs()}
 <defs>
   <clipPath id="frame"><rect width="{w}" height="{h}" rx="18"/></clipPath>
-  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="48"/></filter>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="52"/></filter>
   <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-    <path d="M28 0H0V28" fill="none" stroke="{BORDER}" stroke-opacity="0.05"/>
+    <path d="M28 0H0V28" fill="none" stroke="{BORDER}" stroke-opacity="0.16"/>
   </pattern>
 </defs>
 <g clip-path="url(#frame)">
   <rect width="{w}" height="{h}" fill="{INK}"/>
   <rect width="{w}" height="{h}" fill="url(#grid)"/>
   <g filter="url(#blur)">
-    <circle class="blob-a" cx="620" cy="36" r="122" fill="{BLUE}" opacity="0.52"/>
-    <circle class="blob-b" cx="815" cy="220" r="112" fill="{CYAN}" opacity="0.28"/>
-    <circle cx="120" cy="215" r="85" fill="{NAVY}" opacity="0.35"/>
+    <circle class="blob-a" cx="635" cy="34" r="120" fill="{ACCENT_DEEP}" opacity="0.30"/>
+    <circle class="blob-b" cx="815" cy="215" r="110" fill="{ACCENT}" opacity="0.20"/>
+    <circle cx="115" cy="215" r="85" fill="{HEADER_BG}" opacity="0.7"/>
   </g>
+  <rect x="0" y="{h - 3}" width="{w}" height="3" fill="url(#line)"/>
 </g>
-<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{BORDER}" stroke-opacity="0.14"/>
+<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{BORDER}" stroke-opacity="0.55"/>
 {monogram_badge()}
 <g class="fade-2">
   <text x="{tx}" y="94" font-size="42" font-weight="700" fill="{MIST}" letter-spacing="-0.6">{esc(NAME)}</text>
@@ -104,7 +105,7 @@ def header() -> str:
 </g>
 <g class="fade-3">
   <text x="{tx + 2}" y="176" font-size="15.5" fill="{MUTED}">{esc(TAGLINE)}</text>
-  <text class="mono" x="{tx + 2}" y="204" font-size="13" fill="{DIM}"><tspan fill="{CYAN}">~</tspan> {esc(PLACE)}<tspan class="cursor" fill="{CYAN}"> ▍</tspan></text>
+  <text class="mono" x="{tx + 2}" y="204" font-size="13" fill="{DIM}"><tspan fill="{ACCENT}">~</tspan> {esc(PLACE)}<tspan class="cursor" fill="{ACCENT}"> ▍</tspan></text>
 </g>"""
     return svg(w, h, body, f"{NAME} — {ROLE}. {TAGLINE}.", style)
 
@@ -113,16 +114,18 @@ def title(number: str, label: str) -> str:
     w, h = WIDTH, 54
     label_w = text_width(label, 22) + 12
     start = min(66 + label_w + 18, w - 90)
-    style = """
-  .title-text { fill: #D7E2EA; }
-  .title-rule { fill: #D7E2EA; fill-opacity: 0.14; }
-  @media (prefers-color-scheme: light) {
-    .title-text { fill: #0F172A; }
-    .title-rule { fill: #0F172A; fill-opacity: 0.14; }
-  }
+    style = f"""
+  .title-num {{ fill: {ACCENT}; }}
+  .title-text {{ fill: {MIST}; }}
+  .title-rule {{ fill: {BORDER}; fill-opacity: 0.55; }}
+  @media (prefers-color-scheme: light) {{
+    .title-num {{ fill: {ACCENT_DEEP}; }}
+    .title-text {{ fill: #1A1A1A; }}
+    .title-rule {{ fill: #D4D4D4; fill-opacity: 1; }}
+  }}
 """
     body = f"""{gradient_defs()}
-<text class="mono" x="2" y="35" font-size="15" font-weight="600" fill="{BLUE_LIGHT}">{esc(number)} /</text>
+<text class="mono title-num" x="2" y="35" font-size="15" font-weight="700">{esc(number)} /</text>
 <text class="title-text" x="62" y="36" font-size="22" font-weight="600">{esc(label)}</text>
 <rect class="title-rule" x="{start:.0f}" y="28" width="{w - start - 2:.0f}" height="1"/>
 <rect x="{start:.0f}" y="27.5" width="64" height="2" rx="1" fill="url(#line)"/>"""
@@ -131,8 +134,8 @@ def title(number: str, label: str) -> str:
 
 def check_icon(x: float, y: float) -> str:
     return (
-        f'<circle cx="{x}" cy="{y}" r="9" fill="{BLUE}" fill-opacity="0.18" stroke="{BLUE_LIGHT}" stroke-opacity="0.6"/>'
-        f'<path d="M{x - 4} {y} l3 3 l5 -6" fill="none" stroke="{CYAN}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<circle cx="{x}" cy="{y}" r="9" fill="{ACCENT}" fill-opacity="0.14" stroke="{ACCENT}" stroke-opacity="0.55"/>'
+        f'<path d="M{x - 4} {y} l3 3 l5 -6" fill="none" stroke="{ACCENT}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
     )
 
 
@@ -142,7 +145,7 @@ def about_card() -> str:
     lines = wrap(ABOUT, 15.5, left_w)
     h = max(72 + len(lines) * 26 + 28, 214)
     text = "".join(
-        f'<text x="32" y="{78 + i * 26}" font-size="15.5" fill="{MIST}" fill-opacity="0.92">{esc(line)}</text>'
+        f'<text x="32" y="{78 + i * 26}" font-size="15.5" fill="{MIST}" fill-opacity="0.94">{esc(line)}</text>'
         for i, line in enumerate(lines)
     )
     hx = 32 + left_w + 40
@@ -153,16 +156,16 @@ def about_card() -> str:
     )
     body = f"""{gradient_defs()}
 {card_frame(w, h)}
-<text class="mono" x="32" y="42" font-size="13" fill="{DIM}"><tspan fill="{CYAN}">$</tspan> whoami</text>
+<text class="mono" x="32" y="42" font-size="13" fill="{DIM}"><tspan fill="{ACCENT}">$</tspan> whoami</text>
 {text}
-<rect x="{hx - 22}" y="54" width="1" height="{h - 86}" fill="{BORDER}" fill-opacity="0.12"/>
-<text class="mono" x="{hx}" y="42" font-size="13" fill="{DIM}"><tspan fill="{CYAN}">$</tspan> foco atual</text>
+<rect x="{hx - 22}" y="54" width="1" height="{h - 86}" fill="{BORDER}" fill-opacity="0.45"/>
+<text class="mono" x="{hx}" y="42" font-size="13" fill="{DIM}"><tspan fill="{ACCENT}">$</tspan> foco atual</text>
 {items}"""
     return svg(w, h, body, ABOUT + " " + ". ".join(HIGHLIGHTS) + ".")
 
 
 def service_icon(kind: str, x: float, y: float) -> str:
-    s = f'fill="none" stroke="{CYAN}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
+    s = f'fill="none" stroke="{ACCENT}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
     shapes = {
         "erp": (
             f'<polygon points="{x + 13},{y + 1} {x + 25},{y + 7} {x + 13},{y + 13} {x + 1},{y + 7}" {s}/>'
@@ -176,8 +179,8 @@ def service_icon(kind: str, x: float, y: float) -> str:
         "web": (
             f'<rect x="{x}" y="{y + 2}" width="26" height="20" rx="3" {s}/>'
             f'<path d="M{x} {y + 8}h26" {s}/>'
-            f'<circle cx="{x + 4.5}" cy="{y + 5}" r="0.9" fill="{CYAN}"/>'
-            f'<circle cx="{x + 8}" cy="{y + 5}" r="0.9" fill="{CYAN}"/>'
+            f'<circle cx="{x + 4.5}" cy="{y + 5}" r="0.9" fill="{ACCENT}"/>'
+            f'<circle cx="{x + 8}" cy="{y + 5}" r="0.9" fill="{ACCENT}"/>'
             f'<path d="M{x + 9} {y + 13}l-3 2.5 3 2.5M{x + 17} {y + 13}l3 2.5-3 2.5" {s}/>'
         ),
         "auto": (
@@ -201,14 +204,14 @@ def services_card() -> str:
         )
         parts.append(
             f"""
-<rect x="{x + 14}" y="{y + 12}" width="50" height="50" rx="12" fill="{BLUE}" fill-opacity="0.14" stroke="{BLUE_LIGHT}" stroke-opacity="0.35"/>
+<rect x="{x + 14}" y="{y + 12}" width="50" height="50" rx="12" fill="{CARD_2}" stroke="{ACCENT}" stroke-opacity="0.4"/>
 {service_icon(icon, x + 26, y + 25)}
 <text x="{x + 82}" y="{y + 30}" font-size="17" font-weight="600" fill="{MIST}">{esc(name)}</text>
 {desc}"""
         )
     grid = (
-        f'<rect x="{w / 2:.0f}" y="34" width="1" height="{h - 68}" fill="{BORDER}" fill-opacity="0.1"/>'
-        f'<rect x="38" y="{h / 2:.0f}" width="{w - 76}" height="1" fill="{BORDER}" fill-opacity="0.1"/>'
+        f'<rect x="{w / 2:.0f}" y="34" width="1" height="{h - 68}" fill="{BORDER}" fill-opacity="0.4"/>'
+        f'<rect x="38" y="{h / 2:.0f}" width="{w - 76}" height="1" fill="{BORDER}" fill-opacity="0.4"/>'
     )
     body = f"{card_frame(w, h)}\n{grid}" + "".join(parts)
     alt = "; ".join(f"{n}: {t}" for _, n, t in SERVICES)
@@ -218,8 +221,8 @@ def services_card() -> str:
 def chip(x: float, y: float, label: str) -> tuple[str, float]:
     cw = text_width(label, 11.5) * 1.08 + 18
     return (
-        f'<rect x="{x}" y="{y}" width="{cw:.1f}" height="22" rx="11" fill="{CARD_2}" stroke="{BORDER}" stroke-opacity="0.16"/>'
-        f'<text class="mono" x="{x + cw / 2:.1f}" y="{y + 15}" font-size="11.5" fill="{MIST}" fill-opacity="0.85" text-anchor="middle">{esc(label)}</text>',
+        f'<rect x="{x}" y="{y}" width="{cw:.1f}" height="22" rx="11" fill="{CARD_2}" stroke="{BORDER}" stroke-opacity="0.55"/>'
+        f'<text class="mono" x="{x + cw / 2:.1f}" y="{y + 15}" font-size="11.5" fill="{MIST}" fill-opacity="0.9" text-anchor="middle">{esc(label)}</text>',
         cw,
     )
 
@@ -238,16 +241,16 @@ def project_card(tag: str, name: str, desc: str, stack: list[str], badge: str) -
         x += cw + 8
     bw = text_width(badge, 10.5) * 1.18 + 30
     live = badge not in {"VÍDEO", "PRIVADO", "EM BREVE"}
-    dot = CYAN if live else BLUE_LIGHT
+    dot = ACCENT if live else ACCENT_HOVER
     style = ".pulse { animation: pulse 2.2s ease-in-out infinite; } @keyframes pulse { 50% { opacity: .25; } }"
     body = f"""{gradient_defs()}
 <clipPath id="round"><rect width="{w}" height="{h}" rx="14"/></clipPath>
 {card_frame(w, h)}
-<rect x="0" y="0" width="{w}" height="3" fill="url(#line)" opacity="0.85" clip-path="url(#round)"/>
-<text class="mono" x="26" y="38" font-size="11.5" fill="{CYAN}" letter-spacing="0.4">{esc(tag.upper())}</text>
-<rect x="{w - 24 - bw:.1f}" y="22" width="{bw:.1f}" height="24" rx="12" fill="{BLUE}" fill-opacity="0.16" stroke="{BLUE_LIGHT}" stroke-opacity="0.45"/>
+<rect x="0" y="0" width="{w}" height="3" fill="url(#line)" opacity="0.95" clip-path="url(#round)"/>
+<text class="mono" x="26" y="38" font-size="11.5" fill="{ACCENT}" letter-spacing="0.4">{esc(tag.upper())}</text>
+<rect x="{w - 24 - bw:.1f}" y="22" width="{bw:.1f}" height="24" rx="12" fill="{ACCENT}" fill-opacity="0.12" stroke="{ACCENT}" stroke-opacity="0.45"/>
 <circle class="{'pulse' if live else ''}" cx="{w - 24 - bw + 13:.1f}" cy="34" r="3.5" fill="{dot}"/>
-<text class="mono" x="{w - 24 - bw + 22:.1f}" y="38" font-size="10.5" font-weight="700" fill="{MIST}">{esc(badge)}</text>
+<text class="mono" x="{w - 24 - bw + 23:.1f}" y="38" font-size="10.5" font-weight="700" fill="{MIST}">{esc(badge)}</text>
 <text x="26" y="72" font-size="22" font-weight="700" fill="{MIST}">{esc(name)}</text>
 <text x="{w - 30}" y="72" font-size="18" fill="{DIM}" text-anchor="end">↗</text>
 {desc_svg}
@@ -268,10 +271,10 @@ def projects_empty_card() -> str:
     body = f"""{gradient_defs()}
 <clipPath id="empty-round"><rect width="{w}" height="{h}" rx="14"/></clipPath>
 {card_frame(w, h)}
-<rect x="0" y="0" width="{w}" height="3" fill="url(#line)" opacity="0.75" clip-path="url(#empty-round)"/>
-<text class="mono" x="32" y="38" font-size="12.5" fill="{DIM}"><tspan fill="{CYAN}">$</tspan> ls ./projetos</text>
-<rect x="{w - 32 - bw:.1f}" y="22" width="{bw:.1f}" height="24" rx="12" fill="{BLUE}" fill-opacity="0.16" stroke="{BLUE_LIGHT}" stroke-opacity="0.45"/>
-<circle class="pulse" cx="{w - 32 - bw + 13:.1f}" cy="34" r="3.5" fill="{CYAN}"/>
+<rect x="0" y="0" width="{w}" height="3" fill="url(#line)" opacity="0.9" clip-path="url(#empty-round)"/>
+<text class="mono" x="32" y="38" font-size="12.5" fill="{DIM}"><tspan fill="{ACCENT}">$</tspan> ls ./projetos</text>
+<rect x="{w - 32 - bw:.1f}" y="22" width="{bw:.1f}" height="24" rx="12" fill="{ACCENT}" fill-opacity="0.12" stroke="{ACCENT}" stroke-opacity="0.45"/>
+<circle class="pulse" cx="{w - 32 - bw + 13:.1f}" cy="34" r="3.5" fill="{ACCENT}"/>
 <text class="mono" x="{w - 32 - bw + 23:.1f}" y="38" font-size="10.5" font-weight="700" fill="{MIST}">{esc(PROJECTS_EMPTY_BADGE)}</text>
 <text x="32" y="68" font-size="20" font-weight="700" fill="{MIST}">{esc(PROJECTS_EMPTY_TITLE)}</text>
 <text x="{w - 34}" y="68" font-size="18" fill="{DIM}" text-anchor="end">↗</text>
@@ -281,27 +284,29 @@ def projects_empty_card() -> str:
 
 def footer() -> str:
     w, h = WIDTH, 86
-    style = """
-  .sweep { animation: sweep 6s linear infinite; }
-  .footer-rule { fill: #D7E2EA; fill-opacity: 0.14; }
-  .footer-text { fill: #8B98A8; }
-  @media (prefers-color-scheme: light) {
-    .footer-rule { fill: #0F172A; fill-opacity: 0.14; }
-    .footer-text { fill: #475569; }
-  }
-  @keyframes sweep { from { transform: translateX(-200px); } to { transform: translateX(1080px); } }
+    style = f"""
+  .sweep {{ animation: sweep 6s linear infinite; }}
+  .footer-rule {{ fill: {BORDER}; fill-opacity: 0.55; }}
+  .footer-text {{ fill: {MUTED}; }}
+  .footer-dot {{ fill: {ACCENT}; }}
+  @media (prefers-color-scheme: light) {{
+    .footer-rule {{ fill: #D4D4D4; fill-opacity: 1; }}
+    .footer-text {{ fill: #595959; }}
+    .footer-dot {{ fill: {ACCENT_DEEP}; }}
+  }}
+  @keyframes sweep {{ from {{ transform: translateX(-200px); }} to {{ transform: translateX(1080px); }} }}
 """
     body = f"""{gradient_defs()}
 <defs>
   <linearGradient id="glow" x1="0" x2="1">
-    <stop offset="0" stop-color="{CYAN}" stop-opacity="0"/>
-    <stop offset=".5" stop-color="{CYAN}"/>
-    <stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
+    <stop offset="0" stop-color="{ACCENT}" stop-opacity="0"/>
+    <stop offset=".5" stop-color="{ACCENT}"/>
+    <stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/>
   </linearGradient>
 </defs>
 <rect class="footer-rule" x="0" y="20" width="{w}" height="1"/>
 <rect class="sweep" x="0" y="19.5" width="180" height="2" fill="url(#glow)"/>
-<text class="footer-text" x="{w / 2}" y="58" font-size="15" text-anchor="middle">{esc(FOOTER_LEFT)} <tspan fill="{CYAN}">·</tspan> {esc(FOOTER_RIGHT)}</text>"""
+<text class="footer-text" x="{w / 2}" y="58" font-size="15" text-anchor="middle">{esc(FOOTER_LEFT)} <tspan class="footer-dot">·</tspan> {esc(FOOTER_RIGHT)}</text>"""
     return svg(w, h, body, f"{FOOTER_LEFT} · {FOOTER_RIGHT}", style)
 
 

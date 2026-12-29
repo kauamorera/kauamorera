@@ -4,28 +4,31 @@
   text { font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
   .mono { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, 'SFMono-Regular', monospace; }
   
-  .title-text { fill: #D7E2EA; }
-  .title-rule { fill: #D7E2EA; fill-opacity: 0.14; }
+  .title-num { fill: #FFDA00; }
+  .title-text { fill: #F2F2F2; }
+  .title-rule { fill: #545454; fill-opacity: 0.55; }
   @media (prefers-color-scheme: light) {
-    .title-text { fill: #0F172A; }
-    .title-rule { fill: #0F172A; fill-opacity: 0.14; }
+    .title-num { fill: #B89B00; }
+    .title-text { fill: #1A1A1A; }
+    .title-rule { fill: #D4D4D4; fill-opacity: 1; }
   }
 
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <defs>
   <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#020B1F"/>
-    <stop offset="0.38" stop-color="#1D4ED8"/>
-    <stop offset="0.74" stop-color="#1E3A8A"/>
-    <stop offset="1" stop-color="#0284C7"/>
+    <stop offset="0" stop-color="#171717"/>
+    <stop offset="0.45" stop-color="#B89B00"/>
+    <stop offset="0.78" stop-color="#E0C000"/>
+    <stop offset="1" stop-color="#FFDA00"/>
   </linearGradient>
   <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#3B82F6"/>
-    <stop offset="1" stop-color="#38BDF8"/>
+    <stop offset="0" stop-color="#E0C000"/>
+    <stop offset="0.55" stop-color="#FFDA00"/>
+    <stop offset="1" stop-color="#FFE85C"/>
   </linearGradient>
 </defs>
-<text class="mono" x="2" y="35" font-size="15" font-weight="600" fill="#3B82F6">07 /</text>
+<text class="mono title-num" x="2" y="35" font-size="15" font-weight="700">07 /</text>
 <text class="title-text" x="62" y="36" font-size="22" font-weight="600">Contato</text>
 <rect class="title-rule" x="171" y="28" width="707" height="1"/>
 <rect x="171" y="27.5" width="64" height="2" rx="1" fill="url(#line)"/>

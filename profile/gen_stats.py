@@ -21,8 +21,9 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 from theme import (
+    ACCENT,
     BORDER,
-    CYAN,
+    CARD_2,
     DIM,
     MIST,
     MUTED,
@@ -37,8 +38,8 @@ from theme import (
 API = "https://api.github.com/graphql"
 IGNORED_LANGS = {"Procfile", "Batchfile", "Hack", "Dockerfile", "PowerShell", "Shell", "Makefile"}
 RENAMED_LANGS = {"PLpgSQL": "SQL", "TSQL": "SQL"}
-LANG_COLORS = ["#3B82F6", "#38BDF8", "#1D4ED8", "#7DD3FC", "#6366F1", "#0EA5E9", "#93C5FD", "#475569"]
-LEVELS = ["#161C28", "#0B3B78", "#1D4ED8", "#3B82F6", "#38BDF8"]
+LANG_COLORS = ["#FFDA00", "#E0C000", "#FFE866", "#B89B00", "#F59E0B", "#D4D4D4", "#8C8C8C", "#545454"]
+LEVELS = ["#242424", "#5C4E00", "#9E8700", "#E0C000", "#FFDA00"]
 MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 WEEKDAYS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"]
 
@@ -176,7 +177,7 @@ def stats_card(data: dict, days: list[dict], updated: str) -> str:
     cells = []
     for i, (value, label) in enumerate(metrics):
         x = 24 + i * col
-        sep = f'<rect x="{x:.0f}" y="34" width="1" height="62" fill="{BORDER}" fill-opacity="0.1"/>' if i else ""
+        sep = f'<rect x="{x:.0f}" y="34" width="1" height="62" fill="{BORDER}" fill-opacity="0.4"/>' if i else ""
         cells.append(
             f"""{sep}
 <text x="{x + col / 2:.0f}" y="72" font-size="34" font-weight="700" fill="url(#line)" text-anchor="middle">{esc(value)}</text>
@@ -197,8 +198,8 @@ def langs_card(langs: list[tuple[str, float]]) -> str:
     if not langs:
         body = f"""{gradient_defs()}
 {card_frame(w, h)}
-<text class="mono" x="32" y="40" font-size="13" fill="{DIM}"><tspan fill="{CYAN}">$</tspan> linguagens mais usadas</text>
-<rect x="32" y="64" width="{bar_w}" height="12" rx="6" fill="#161C28"/>
+<text class="mono" x="32" y="40" font-size="13" fill="{DIM}"><tspan fill="{ACCENT}">$</tspan> linguagens mais usadas</text>
+<rect x="32" y="64" width="{bar_w}" height="12" rx="6" fill="{CARD_2}"/>
 <text x="32" y="114" font-size="14" fill="{MUTED}">Aguardando repositórios com código detectado pelo GitHub para compor o gráfico.</text>"""
         return svg(w, h, body, "Linguagens mais usadas no GitHub")
 
@@ -223,7 +224,7 @@ def langs_card(langs: list[tuple[str, float]]) -> str:
     body = f"""{gradient_defs()}
 {card_frame(w, h)}
 <defs><clipPath id="bar"><rect x="32" y="58" width="{bar_w}" height="12" rx="6"/></clipPath></defs>
-<text class="mono" x="32" y="40" font-size="13" fill="{DIM}"><tspan fill="{CYAN}">$</tspan> linguagens mais usadas</text>
+<text class="mono" x="32" y="40" font-size="13" fill="{DIM}"><tspan fill="{ACCENT}">$</tspan> linguagens mais usadas</text>
 <g clip-path="url(#bar)">{''.join(parts)}</g>
 {''.join(legend)}"""
     alt = "Linguagens mais usadas: " + ", ".join(f"{n} {p:.1f}%" for n, p in langs)
@@ -261,7 +262,7 @@ def heatmap_card(weeks: list[list[dict]], total: int) -> str:
         for i, c in enumerate(LEVELS)
     )
     body = f"""{card_frame(w, h)}
-<text class="mono" x="32" y="34" font-size="13" fill="{DIM}"><tspan fill="{CYAN}">$</tspan> {format_int(total)} contribuições no último ano</text>
+<text class="mono" x="32" y="34" font-size="13" fill="{DIM}"><tspan fill="{ACCENT}">$</tspan> {format_int(total)} contribuições no último ano</text>
 {''.join(months)}{days_lbl}{''.join(rects)}
 <text x="{legend_x + 28}" y="{h - 20}" font-size="11" fill="{DIM}" text-anchor="end">menos</text>
 {legend}
@@ -332,9 +333,9 @@ def heatmap_3d_card(weeks: list[list[dict]], days: list[dict]) -> str:
     )
     body = f"""{gradient_defs()}
 {card_frame(w, h)}
-<text class="mono" x="32" y="34" font-size="13" fill="{DIM}"><tspan fill="{CYAN}">$</tspan> último ano em 3D · altura = contribuições do dia</text>
+<text class="mono" x="32" y="34" font-size="13" fill="{DIM}"><tspan fill="{ACCENT}">$</tspan> último ano em 3D · altura = contribuições do dia</text>
 <g>{''.join(polys)}</g>
-<rect x="{ix - 24}" y="66" width="1" height="{h - 110}" fill="{BORDER}" fill-opacity="0.12"/>
+<rect x="{ix - 24}" y="66" width="1" height="{h - 110}" fill="{BORDER}" fill-opacity="0.45"/>
 {info_svg}"""
     alt = "Contribuições do último ano em 3D. " + ", ".join(f"{v} {l}" for v, l in info)
     return svg(w, h, body, alt)

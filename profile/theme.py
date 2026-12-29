@@ -1,7 +1,7 @@
 """Paleta de cores, tipografia e utilitários compartilhados pelos SVGs do perfil.
 
-Visual escuro em azul e ciano, pensado para manter alto contraste no GitHub
-tanto no tema escuro quanto no tema claro.
+Paleta baseada na identidade visual Guerra (tema escuro em carvão com destaque
+em amarelo #FFDA00), pensada para alto contraste no GitHub em tema escuro e claro.
 """
 
 from html import escape
@@ -10,20 +10,21 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent
 WIDTH = 880
 
-# Paleta principal (escuro + azul/ciano)
-INK = "#0B0F17"
-CARD = "#10141C"
-CARD_2 = "#141A26"
-BORDER = "#D7E2EA"  # usado com baixa opacidade
-MIST = "#D7E2EA"
-MUTED = "#8B98A8"
-DIM = "#5B6676"
+# Paleta Guerra (tema escuro / carvão + amarelo #FFDA00)
+INK = "#0F0F0F"          # --color-bg (escuro)
+HEADER_BG = "#171717"    # --color-header
+CARD = "#171717"         # superfície principal dos cards
+CARD_2 = "#242424"       # --color-surface (chips e elementos elevados)
+BORDER = "#545454"       # --color-border (escuro)
+MIST = "#F2F2F2"         # --color-text (escuro)
+MUTED = "#BABABA"        # --color-muted (escuro)
+DIM = "#8C8C8C"          # --color-control-border (escuro)
 
-BLUE = "#1D4ED8"
-BLUE_LIGHT = "#3B82F6"
-NAVY = "#1E3A8A"
-CYAN = "#38BDF8"
-SKY = "#0284C7"
+ACCENT = "#FFDA00"       # --brand-yellow / --color-primary
+ACCENT_HOVER = "#E0C000" # --color-primary-hover
+ACCENT_WARM = "#FFE85C"  # brilho suave para gradientes
+ACCENT_DEEP = "#B89B00"  # amarelo escuro para profundidade e contraste no tema claro
+ON_PRIMARY = "#000000"   # --color-on-primary
 
 # O GitHub renderiza SVGs via <img>, então fontes externas não são carregadas.
 FONT = "'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
@@ -51,17 +52,18 @@ def svg(width: int, height: int, body: str, title: str, extra_style: str = "") -
 
 
 def gradient_defs() -> str:
-    """Gradientes padrão da identidade azul/ciano."""
+    """Gradientes padrão da identidade Guerra (carvão + amarelo)."""
     return f"""<defs>
   <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#020B1F"/>
-    <stop offset="0.38" stop-color="{BLUE}"/>
-    <stop offset="0.74" stop-color="{NAVY}"/>
-    <stop offset="1" stop-color="{SKY}"/>
+    <stop offset="0" stop-color="{HEADER_BG}"/>
+    <stop offset="0.45" stop-color="{ACCENT_DEEP}"/>
+    <stop offset="0.78" stop-color="{ACCENT_HOVER}"/>
+    <stop offset="1" stop-color="{ACCENT}"/>
   </linearGradient>
   <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="{BLUE_LIGHT}"/>
-    <stop offset="1" stop-color="{CYAN}"/>
+    <stop offset="0" stop-color="{ACCENT_HOVER}"/>
+    <stop offset="0.55" stop-color="{ACCENT}"/>
+    <stop offset="1" stop-color="{ACCENT_WARM}"/>
   </linearGradient>
 </defs>"""
 
@@ -91,10 +93,10 @@ def wrap(text: str, size: float, max_width: float) -> list[str]:
 
 
 def card_frame(width: int, height: int, radius: int = 14) -> str:
-    """Moldura padrão de card escuro com borda sutil."""
+    """Moldura padrão de card escuro carvão com borda sutil."""
     return (
         f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="{radius}" '
-        f'fill="{CARD}" stroke="{BORDER}" stroke-opacity="0.14"/>'
+        f'fill="{CARD}" stroke="{BORDER}" stroke-opacity="0.55"/>'
     )
 
 

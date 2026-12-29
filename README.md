@@ -4,9 +4,9 @@
 
 <br/>
 
-<a href="https://www.linkedin.com/in/kauamorera"><img src="https://img.shields.io/badge/LINKEDIN-1D4ED8?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="https://www.instagram.com/kauabaaldin/"><img src="https://img.shields.io/badge/INSTAGRAM-1E3A8A?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
-<a href="https://github.com/kauamorera?tab=repositories"><img src="https://img.shields.io/badge/REPOSITÓRIOS-0F172A?style=for-the-badge&logo=github&logoColor=white" alt="Repositórios" /></a>
+<a href="https://www.linkedin.com/in/kauamorera"><img src="https://img.shields.io/badge/LINKEDIN-FFDA00?style=for-the-badge&logo=linkedin&logoColor=000000" alt="LinkedIn" /></a>
+<a href="https://www.instagram.com/kauabaaldin/"><img src="https://img.shields.io/badge/INSTAGRAM-242424?style=for-the-badge&logo=instagram&logoColor=FFDA00" alt="Instagram" /></a>
+<a href="https://github.com/kauamorera?tab=repositories"><img src="https://img.shields.io/badge/REPOSITÓRIOS-171717?style=for-the-badge&logo=github&logoColor=FFDA00" alt="Repositórios" /></a>
 
 </div>
 
