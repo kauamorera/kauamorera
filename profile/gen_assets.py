@@ -48,21 +48,36 @@ from theme import (
 )
 
 
+def kmb_monogram(x: float, y: float, scale: float, primary_fill: str = "#FFFFFF", accent_fill: str = ACCENT) -> str:
+    """Monograma geométrico oficial KMB (kmb-brand-kit): ligatura M-B e chevron '<' no K."""
+    return f"""<g transform="translate({x:.2f}, {y:.2f}) scale({scale})">
+  <g fill="{primary_fill}">
+    <rect x="0" y="0" width="24" height="180"/>
+    <rect x="130" y="0" width="24" height="180"/>
+    <path fill-rule="evenodd" d="M 250 0 H 358 L 386 28 V 66 L 362 90 L 386 114 V 152 L 358 180 H 250 Z M 274 24 H 348 L 362 38 V 56 L 340 78 H 274 Z M 274 102 H 340 L 362 124 V 142 L 348 156 H 274 Z"/>
+  </g>
+  <g fill="{accent_fill}">
+    <polygon points="104,0 104,34 48,90 104,146 104,180 24,100 24,80"/>
+    <polygon points="154,0 202,48 250,0 250,34 202,82 154,34"/>
+  </g>
+</g>"""
+
+
 def monogram_badge() -> str:
-    """Monograma vetorial KM em estilo carvão com destaque amarelo Guerra (#FFDA00)."""
-    return f"""<g class="fade" transform="translate(52, 54)">
-  <rect x="0" y="0" width="142" height="142" rx="28" fill="{CARD}" stroke="url(#line)" stroke-width="1.6" stroke-opacity="0.85"/>
-  <rect x="8" y="8" width="126" height="126" rx="22" fill="{INK}" fill-opacity="0.92" stroke="{BORDER}" stroke-opacity="0.35"/>
-  <circle cx="114" cy="28" r="4" fill="{ACCENT}" opacity="0.95"/>
-  <circle cx="100" cy="28" r="3" fill="{ACCENT_HOVER}" opacity="0.5"/>
-  <text x="71" y="90" font-size="52" font-weight="800" fill="{MIST}" text-anchor="middle" letter-spacing="-2">{esc(INITIALS)}</text>
-  <rect x="42" y="104" width="58" height="3" rx="1.5" fill="url(#line)"/>
-  <text class="mono" x="71" y="122" font-size="9.5" fill="{DIM}" text-anchor="middle" letter-spacing="1.2">PROTHEUS · DEV</text>
+    """Card do monograma KMB baseado no kmb-banner-github.svg na paleta Guerra."""
+    return f"""<g class="fade" transform="translate(34, 40)">
+  <rect x="0" y="0" width="180" height="180" rx="30" fill="{CARD}" stroke="{ACCENT}" stroke-opacity="0.88" stroke-width="1.8"/>
+  <rect x="7" y="7" width="166" height="166" rx="24" fill="{INK}" fill-opacity="0.92" stroke="{BORDER}" stroke-opacity="0.4"/>
+  <circle cx="136" cy="28" r="3.8" fill="{ACCENT}" fill-opacity="0.35"/>
+  <circle cx="151" cy="28" r="3.8" fill="{ACCENT}"/>
+  {kmb_monogram(24.38, 60, 0.34, primary_fill="#FFFFFF", accent_fill=ACCENT)}
+  <rect x="64" y="138" width="52" height="2.5" rx="1.25" fill="url(#line)"/>
+  <text class="mono" x="90" y="158" font-size="10.5" font-weight="600" fill="{DIM}" text-anchor="middle" letter-spacing="2">PROTHEUS · DEV</text>
 </g>"""
 
 
 def header() -> str:
-    w, h = WIDTH, 250
+    w, h = WIDTH, 260
     style = """
   .blob-a { animation: drift-a 14s ease-in-out infinite alternate; }
   .blob-b { animation: drift-b 18s ease-in-out infinite alternate; }
@@ -77,37 +92,48 @@ def header() -> str:
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes blink { 50% { opacity: 0; } }
 """
-    tx = 232
+    tx = 246
     body = f"""{gradient_defs()}
 <defs>
   <clipPath id="frame"><rect width="{w}" height="{h}" rx="18"/></clipPath>
   <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="52"/></filter>
-  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-    <path d="M28 0H0V28" fill="none" stroke="{BORDER}" stroke-opacity="0.16"/>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="{BORDER}" stroke-opacity="0.16"/>
   </pattern>
+  <radialGradient id="goldAmbient" cx="72%" cy="32%" r="55%">
+    <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.20"/>
+    <stop offset="55%" stop-color="{ACCENT}" stop-opacity="0.04"/>
+    <stop offset="100%" stop-color="{INK}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="bottomRule" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.28"/>
+    <stop offset="45%" stop-color="{ACCENT}" stop-opacity="0.95"/>
+    <stop offset="100%" stop-color="{ACCENT}" stop-opacity="0.35"/>
+  </linearGradient>
 </defs>
 <g clip-path="url(#frame)">
   <rect width="{w}" height="{h}" fill="{INK}"/>
   <rect width="{w}" height="{h}" fill="url(#grid)"/>
+  <rect width="{w}" height="{h}" fill="url(#goldAmbient)"/>
   <g filter="url(#blur)">
-    <circle class="blob-a" cx="635" cy="34" r="120" fill="{ACCENT_DEEP}" opacity="0.30"/>
-    <circle class="blob-b" cx="815" cy="215" r="110" fill="{ACCENT}" opacity="0.20"/>
-    <circle cx="115" cy="215" r="85" fill="{HEADER_BG}" opacity="0.7"/>
+    <circle class="blob-a" cx="635" cy="34" r="118" fill="{ACCENT_DEEP}" opacity="0.26"/>
+    <circle class="blob-b" cx="815" cy="222" r="108" fill="{ACCENT}" opacity="0.18"/>
+    <circle cx="115" cy="222" r="85" fill="{HEADER_BG}" opacity="0.65"/>
   </g>
-  <rect x="0" y="{h - 3}" width="{w}" height="3" fill="url(#line)"/>
+  <rect x="0" y="{h - 3}" width="{w}" height="3" fill="url(#bottomRule)"/>
 </g>
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{BORDER}" stroke-opacity="0.55"/>
 {monogram_badge()}
 <g class="fade-2">
-  <text x="{tx}" y="94" font-size="42" font-weight="700" fill="{MIST}" letter-spacing="-0.6">{esc(NAME)}</text>
-  <text x="{tx + 2}" y="130" font-size="20" font-weight="600" fill="url(#line)">{esc(ROLE)}</text>
-  <rect class="bar" x="{tx + 2}" y="144" width="132" height="3" rx="1.5" fill="url(#line)"/>
+  <text x="{tx}" y="96" font-size="44" font-weight="800" fill="{MIST}" letter-spacing="-0.8">{esc(NAME)}</text>
+  <text x="{tx + 2}" y="132" font-size="20.5" font-weight="700" fill="url(#line)">{esc(ROLE)}</text>
+  <rect class="bar" x="{tx + 2}" y="148" width="128" height="3" rx="1.5" fill="url(#line)"/>
 </g>
 <g class="fade-3">
-  <text x="{tx + 2}" y="176" font-size="15.5" fill="{MUTED}">{esc(TAGLINE)}</text>
-  <text class="mono" x="{tx + 2}" y="204" font-size="13" fill="{DIM}"><tspan fill="{ACCENT}">~</tspan> {esc(PLACE)}<tspan class="cursor" fill="{ACCENT}"> ▍</tspan></text>
+  <text x="{tx + 2}" y="182" font-size="16" fill="{MUTED}">{esc(TAGLINE)}</text>
+  <text class="mono" x="{tx + 2}" y="214" font-size="13" fill="{DIM}"><tspan fill="{ACCENT}">~</tspan> {esc(PLACE)}<tspan class="cursor" fill="{ACCENT}"> ▍</tspan></text>
 </g>"""
-    return svg(w, h, body, f"{NAME} — {ROLE}. {TAGLINE}.", style)
+    return svg(w, h, body, f"{INITIALS} — {NAME}, {ROLE}. {TAGLINE}.", style)
 
 
 def title(number: str, label: str) -> str:
@@ -283,19 +309,34 @@ def projects_empty_card() -> str:
 
 
 def footer() -> str:
-    w, h = WIDTH, 86
+    w, h = WIDTH, 98
     style = f"""
   .sweep {{ animation: sweep 6s linear infinite; }}
   .footer-rule {{ fill: {BORDER}; fill-opacity: 0.55; }}
   .footer-text {{ fill: {MUTED}; }}
   .footer-dot {{ fill: {ACCENT}; }}
+  .mark-primary {{ fill: {MIST}; }}
+  .mark-accent {{ fill: {ACCENT}; }}
   @media (prefers-color-scheme: light) {{
     .footer-rule {{ fill: #D4D4D4; fill-opacity: 1; }}
     .footer-text {{ fill: #595959; }}
     .footer-dot {{ fill: {ACCENT_DEEP}; }}
+    .mark-primary {{ fill: #1A1A1A; }}
+    .mark-accent {{ fill: {ACCENT_DEEP}; }}
   }}
   @keyframes sweep {{ from {{ transform: translateX(-200px); }} to {{ transform: translateX(1080px); }} }}
 """
+    mini_mark = """<g transform="translate(418.77, 34.00) scale(0.11)">
+  <g class="mark-primary">
+    <rect x="0" y="0" width="24" height="180"/>
+    <rect x="130" y="0" width="24" height="180"/>
+    <path fill-rule="evenodd" d="M 250 0 H 358 L 386 28 V 66 L 362 90 L 386 114 V 152 L 358 180 H 250 Z M 274 24 H 348 L 362 38 V 56 L 340 78 H 274 Z M 274 102 H 340 L 362 124 V 142 L 348 156 H 274 Z"/>
+  </g>
+  <g class="mark-accent">
+    <polygon points="104,0 104,34 48,90 104,146 104,180 24,100 24,80"/>
+    <polygon points="154,0 202,48 250,0 250,34 202,82 154,34"/>
+  </g>
+</g>"""
     body = f"""{gradient_defs()}
 <defs>
   <linearGradient id="glow" x1="0" x2="1">
@@ -304,10 +345,11 @@ def footer() -> str:
     <stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/>
   </linearGradient>
 </defs>
-<rect class="footer-rule" x="0" y="20" width="{w}" height="1"/>
-<rect class="sweep" x="0" y="19.5" width="180" height="2" fill="url(#glow)"/>
-<text class="footer-text" x="{w / 2}" y="58" font-size="15" text-anchor="middle">{esc(FOOTER_LEFT)} <tspan class="footer-dot">·</tspan> {esc(FOOTER_RIGHT)}</text>"""
-    return svg(w, h, body, f"{FOOTER_LEFT} · {FOOTER_RIGHT}", style)
+<rect class="footer-rule" x="0" y="16" width="{w}" height="1"/>
+<rect class="sweep" x="0" y="15.5" width="180" height="2" fill="url(#glow)"/>
+{mini_mark}
+<text class="footer-text" x="{w / 2}" y="78" font-size="14.5" text-anchor="middle">{esc(FOOTER_LEFT)} <tspan class="footer-dot">·</tspan> {esc(FOOTER_RIGHT)}</text>"""
+    return svg(w, h, body, f"{INITIALS} · {FOOTER_LEFT} · {FOOTER_RIGHT}", style)
 
 
 def main() -> None:

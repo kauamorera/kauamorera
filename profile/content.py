@@ -8,7 +8,7 @@ Depois de alterar este arquivo, execute:
 
 # ---------------------------------------------------------------- Cabeçalho
 
-INITIALS = "KM"
+INITIALS = "KMB"
 NAME = "Kauã Morera Baldin"
 ROLE = "Desenvolvedor TOTVS Protheus & Software"
 TAGLINE = "ADVPL · TLPP · SQL · Angular · PO UI · Integrações e automação"

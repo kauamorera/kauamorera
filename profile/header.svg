@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="250" viewBox="0 0 880 250" role="img" aria-labelledby="t">
-<title id="t">Kauã Morera Baldin — Desenvolvedor TOTVS Protheus &amp; Software. ADVPL · TLPP · SQL · Angular · PO UI · Integrações e automação.</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="260" viewBox="0 0 880 260" role="img" aria-labelledby="t">
+<title id="t">KMB — Kauã Morera Baldin, Desenvolvedor TOTVS Protheus &amp; Software. ADVPL · TLPP · SQL · Angular · PO UI · Integrações e automação.</title>
 <style>
   text { font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
   .mono { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, 'SFMono-Regular', monospace; }
@@ -33,39 +33,60 @@
   </linearGradient>
 </defs>
 <defs>
-  <clipPath id="frame"><rect width="880" height="250" rx="18"/></clipPath>
+  <clipPath id="frame"><rect width="880" height="260" rx="18"/></clipPath>
   <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="52"/></filter>
-  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-    <path d="M28 0H0V28" fill="none" stroke="#545454" stroke-opacity="0.16"/>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#545454" stroke-opacity="0.16"/>
   </pattern>
+  <radialGradient id="goldAmbient" cx="72%" cy="32%" r="55%">
+    <stop offset="0%" stop-color="#FFDA00" stop-opacity="0.20"/>
+    <stop offset="55%" stop-color="#FFDA00" stop-opacity="0.04"/>
+    <stop offset="100%" stop-color="#0F0F0F" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="bottomRule" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#FFDA00" stop-opacity="0.28"/>
+    <stop offset="45%" stop-color="#FFDA00" stop-opacity="0.95"/>
+    <stop offset="100%" stop-color="#FFDA00" stop-opacity="0.35"/>
+  </linearGradient>
 </defs>
 <g clip-path="url(#frame)">
-  <rect width="880" height="250" fill="#0F0F0F"/>
-  <rect width="880" height="250" fill="url(#grid)"/>
+  <rect width="880" height="260" fill="#0F0F0F"/>
+  <rect width="880" height="260" fill="url(#grid)"/>
+  <rect width="880" height="260" fill="url(#goldAmbient)"/>
   <g filter="url(#blur)">
-    <circle class="blob-a" cx="635" cy="34" r="120" fill="#B89B00" opacity="0.30"/>
-    <circle class="blob-b" cx="815" cy="215" r="110" fill="#FFDA00" opacity="0.20"/>
-    <circle cx="115" cy="215" r="85" fill="#171717" opacity="0.7"/>
+    <circle class="blob-a" cx="635" cy="34" r="118" fill="#B89B00" opacity="0.26"/>
+    <circle class="blob-b" cx="815" cy="222" r="108" fill="#FFDA00" opacity="0.18"/>
+    <circle cx="115" cy="222" r="85" fill="#171717" opacity="0.65"/>
   </g>
-  <rect x="0" y="247" width="880" height="3" fill="url(#line)"/>
+  <rect x="0" y="257" width="880" height="3" fill="url(#bottomRule)"/>
 </g>
-<rect x="0.5" y="0.5" width="879" height="249" rx="18" fill="none" stroke="#545454" stroke-opacity="0.55"/>
-<g class="fade" transform="translate(52, 54)">
-  <rect x="0" y="0" width="142" height="142" rx="28" fill="#171717" stroke="url(#line)" stroke-width="1.6" stroke-opacity="0.85"/>
-  <rect x="8" y="8" width="126" height="126" rx="22" fill="#0F0F0F" fill-opacity="0.92" stroke="#545454" stroke-opacity="0.35"/>
-  <circle cx="114" cy="28" r="4" fill="#FFDA00" opacity="0.95"/>
-  <circle cx="100" cy="28" r="3" fill="#E0C000" opacity="0.5"/>
-  <text x="71" y="90" font-size="52" font-weight="800" fill="#F2F2F2" text-anchor="middle" letter-spacing="-2">KM</text>
-  <rect x="42" y="104" width="58" height="3" rx="1.5" fill="url(#line)"/>
-  <text class="mono" x="71" y="122" font-size="9.5" fill="#8C8C8C" text-anchor="middle" letter-spacing="1.2">PROTHEUS · DEV</text>
+<rect x="0.5" y="0.5" width="879" height="259" rx="18" fill="none" stroke="#545454" stroke-opacity="0.55"/>
+<g class="fade" transform="translate(34, 40)">
+  <rect x="0" y="0" width="180" height="180" rx="30" fill="#171717" stroke="#FFDA00" stroke-opacity="0.88" stroke-width="1.8"/>
+  <rect x="7" y="7" width="166" height="166" rx="24" fill="#0F0F0F" fill-opacity="0.92" stroke="#545454" stroke-opacity="0.4"/>
+  <circle cx="136" cy="28" r="3.8" fill="#FFDA00" fill-opacity="0.35"/>
+  <circle cx="151" cy="28" r="3.8" fill="#FFDA00"/>
+  <g transform="translate(24.38, 60.00) scale(0.34)">
+  <g fill="#FFFFFF">
+    <rect x="0" y="0" width="24" height="180"/>
+    <rect x="130" y="0" width="24" height="180"/>
+    <path fill-rule="evenodd" d="M 250 0 H 358 L 386 28 V 66 L 362 90 L 386 114 V 152 L 358 180 H 250 Z M 274 24 H 348 L 362 38 V 56 L 340 78 H 274 Z M 274 102 H 340 L 362 124 V 142 L 348 156 H 274 Z"/>
+  </g>
+  <g fill="#FFDA00">
+    <polygon points="104,0 104,34 48,90 104,146 104,180 24,100 24,80"/>
+    <polygon points="154,0 202,48 250,0 250,34 202,82 154,34"/>
+  </g>
+</g>
+  <rect x="64" y="138" width="52" height="2.5" rx="1.25" fill="url(#line)"/>
+  <text class="mono" x="90" y="158" font-size="10.5" font-weight="600" fill="#8C8C8C" text-anchor="middle" letter-spacing="2">PROTHEUS · DEV</text>
 </g>
 <g class="fade-2">
-  <text x="232" y="94" font-size="42" font-weight="700" fill="#F2F2F2" letter-spacing="-0.6">Kauã Morera Baldin</text>
-  <text x="234" y="130" font-size="20" font-weight="600" fill="url(#line)">Desenvolvedor TOTVS Protheus &amp; Software</text>
-  <rect class="bar" x="234" y="144" width="132" height="3" rx="1.5" fill="url(#line)"/>
+  <text x="246" y="96" font-size="44" font-weight="800" fill="#F2F2F2" letter-spacing="-0.8">Kauã Morera Baldin</text>
+  <text x="248" y="132" font-size="20.5" font-weight="700" fill="url(#line)">Desenvolvedor TOTVS Protheus &amp; Software</text>
+  <rect class="bar" x="248" y="148" width="128" height="3" rx="1.5" fill="url(#line)"/>
 </g>
 <g class="fade-3">
-  <text x="234" y="176" font-size="15.5" fill="#BABABA">ADVPL · TLPP · SQL · Angular · PO UI · Integrações e automação</text>
-  <text class="mono" x="234" y="204" font-size="13" fill="#8C8C8C"><tspan fill="#FFDA00">~</tspan> Caxias do Sul (RS) · Desenvolvimento de Sistemas (FSG)<tspan class="cursor" fill="#FFDA00"> ▍</tspan></text>
+  <text x="248" y="182" font-size="16" fill="#BABABA">ADVPL · TLPP · SQL · Angular · PO UI · Integrações e automação</text>
+  <text class="mono" x="248" y="214" font-size="13" fill="#8C8C8C"><tspan fill="#FFDA00">~</tspan> Caxias do Sul (RS) · Desenvolvimento de Sistemas (FSG)<tspan class="cursor" fill="#FFDA00"> ▍</tspan></text>
 </g>
 </svg>
