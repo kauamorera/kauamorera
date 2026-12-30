@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="profile/header.svg" width="100%" alt="Kauã Morera Baldin, Desenvolvedor TOTVS Protheus e Software. ADVPL, TLPP, SQL, Angular, PO UI, integrações e automação." />
+<img src="profile/header.svg" width="100%" alt="KMB — Kauã Morera Baldin" />
 
 <br/>
 

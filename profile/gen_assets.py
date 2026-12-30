@@ -15,14 +15,11 @@ from content import (
     HIGHLIGHTS,
     INITIALS,
     NAME,
-    PLACE,
     PROJECTS,
     PROJECTS_EMPTY_BADGE,
     PROJECTS_EMPTY_DESC,
     PROJECTS_EMPTY_TITLE,
-    ROLE,
     SERVICES,
-    TAGLINE,
     TITLES,
 )
 from theme import (
@@ -30,10 +27,8 @@ from theme import (
     ACCENT_DEEP,
     ACCENT_HOVER,
     BORDER,
-    CARD,
     CARD_2,
     DIM,
-    HEADER_BG,
     INK,
     MIST,
     MUTED,
@@ -63,36 +58,20 @@ def kmb_monogram(x: float, y: float, scale: float, primary_fill: str = "#FFFFFF"
 </g>"""
 
 
-def monogram_badge() -> str:
-    """Card do monograma KMB baseado no kmb-banner-github.svg na paleta Guerra."""
-    return f"""<g class="fade" transform="translate(34, 40)">
-  <rect x="0" y="0" width="180" height="180" rx="30" fill="{CARD}" stroke="{ACCENT}" stroke-opacity="0.88" stroke-width="1.8"/>
-  <rect x="7" y="7" width="166" height="166" rx="24" fill="{INK}" fill-opacity="0.92" stroke="{BORDER}" stroke-opacity="0.4"/>
-  <circle cx="136" cy="28" r="3.8" fill="{ACCENT}" fill-opacity="0.35"/>
-  <circle cx="151" cy="28" r="3.8" fill="{ACCENT}"/>
-  {kmb_monogram(24.38, 60, 0.34, primary_fill="#FFFFFF", accent_fill=ACCENT)}
-  <rect x="64" y="138" width="52" height="2.5" rx="1.25" fill="url(#line)"/>
-  <text class="mono" x="90" y="158" font-size="10.5" font-weight="600" fill="{DIM}" text-anchor="middle" letter-spacing="2">PROTHEUS · DEV</text>
-</g>"""
-
-
 def header() -> str:
-    w, h = WIDTH, 260
+    w, h = WIDTH, 220
+    scale = 0.62
+    logo_w, logo_h = 386 * scale, 180 * scale
+    lx = (w - logo_w) / 2
+    ly = (h - logo_h) / 2
     style = """
   .blob-a { animation: drift-a 14s ease-in-out infinite alternate; }
   .blob-b { animation: drift-b 18s ease-in-out infinite alternate; }
-  .bar { animation: grow 1.6s cubic-bezier(.2,.8,.2,1) both .3s; transform-origin: 0 0; }
   .fade { animation: fade .9s ease-out both; }
-  .fade-2 { animation: fade .9s ease-out both .25s; }
-  .fade-3 { animation: fade .9s ease-out both .5s; }
-  .cursor { animation: blink 1.1s steps(1) infinite; }
-  @keyframes drift-a { from { transform: translate(0,0); } to { transform: translate(85px,28px); } }
-  @keyframes drift-b { from { transform: translate(0,0); } to { transform: translate(-105px,-18px); } }
-  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes drift-a { from { transform: translate(0,0); } to { transform: translate(70px,22px); } }
+  @keyframes drift-b { from { transform: translate(0,0); } to { transform: translate(-80px,-18px); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 """
-    tx = 246
     body = f"""{gradient_defs()}
 <defs>
   <clipPath id="frame"><rect width="{w}" height="{h}" rx="18"/></clipPath>
@@ -100,15 +79,15 @@ def header() -> str:
   <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
     <path d="M32 0H0V32" fill="none" stroke="{BORDER}" stroke-opacity="0.16"/>
   </pattern>
-  <radialGradient id="goldAmbient" cx="72%" cy="32%" r="55%">
-    <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.20"/>
+  <radialGradient id="goldAmbient" cx="50%" cy="50%" r="48%">
+    <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.18"/>
     <stop offset="55%" stop-color="{ACCENT}" stop-opacity="0.04"/>
     <stop offset="100%" stop-color="{INK}" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="bottomRule" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.28"/>
-    <stop offset="45%" stop-color="{ACCENT}" stop-opacity="0.95"/>
-    <stop offset="100%" stop-color="{ACCENT}" stop-opacity="0.35"/>
+    <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.22"/>
+    <stop offset="50%" stop-color="{ACCENT}" stop-opacity="0.95"/>
+    <stop offset="100%" stop-color="{ACCENT}" stop-opacity="0.22"/>
   </linearGradient>
 </defs>
 <g clip-path="url(#frame)">
@@ -116,24 +95,16 @@ def header() -> str:
   <rect width="{w}" height="{h}" fill="url(#grid)"/>
   <rect width="{w}" height="{h}" fill="url(#goldAmbient)"/>
   <g filter="url(#blur)">
-    <circle class="blob-a" cx="635" cy="34" r="118" fill="{ACCENT_DEEP}" opacity="0.26"/>
-    <circle class="blob-b" cx="815" cy="222" r="108" fill="{ACCENT}" opacity="0.18"/>
-    <circle cx="115" cy="222" r="85" fill="{HEADER_BG}" opacity="0.65"/>
+    <circle class="blob-a" cx="260" cy="40" r="105" fill="{ACCENT_DEEP}" opacity="0.20"/>
+    <circle class="blob-b" cx="640" cy="185" r="105" fill="{ACCENT}" opacity="0.16"/>
   </g>
   <rect x="0" y="{h - 3}" width="{w}" height="3" fill="url(#bottomRule)"/>
 </g>
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{BORDER}" stroke-opacity="0.55"/>
-{monogram_badge()}
-<g class="fade-2">
-  <text x="{tx}" y="96" font-size="44" font-weight="800" fill="{MIST}" letter-spacing="-0.8">{esc(NAME)}</text>
-  <text x="{tx + 2}" y="132" font-size="20.5" font-weight="700" fill="url(#line)">{esc(ROLE)}</text>
-  <rect class="bar" x="{tx + 2}" y="148" width="128" height="3" rx="1.5" fill="url(#line)"/>
-</g>
-<g class="fade-3">
-  <text x="{tx + 2}" y="182" font-size="16" fill="{MUTED}">{esc(TAGLINE)}</text>
-  <text class="mono" x="{tx + 2}" y="214" font-size="13" fill="{DIM}"><tspan fill="{ACCENT}">~</tspan> {esc(PLACE)}<tspan class="cursor" fill="{ACCENT}"> ▍</tspan></text>
+<g class="fade">
+  {kmb_monogram(lx, ly, scale, primary_fill="#FFFFFF", accent_fill=ACCENT)}
 </g>"""
-    return svg(w, h, body, f"{INITIALS} — {NAME}, {ROLE}. {TAGLINE}.", style)
+    return svg(w, h, body, f"{INITIALS} — {NAME}", style)
 
 
 def title(number: str, label: str) -> str:
