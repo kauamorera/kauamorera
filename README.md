@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="profile/header.svg" width="100%" alt="KMB — Kauã Morera Baldin" />
+<img src="profile/header.svg?v=3" width="100%" alt="KMB — Desenvolvedor TOTVS Protheus &amp; Software" />
 
 <br/>
 

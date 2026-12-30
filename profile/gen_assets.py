@@ -19,6 +19,7 @@ from content import (
     PROJECTS_EMPTY_BADGE,
     PROJECTS_EMPTY_DESC,
     PROJECTS_EMPTY_TITLE,
+    ROLE,
     SERVICES,
     TITLES,
 )
@@ -59,15 +60,20 @@ def kmb_monogram(x: float, y: float, scale: float, primary_fill: str = "#FFFFFF"
 
 
 def header() -> str:
-    w, h = WIDTH, 220
-    scale = 0.62
-    logo_w, logo_h = 386 * scale, 180 * scale
+    w, h = WIDTH, 230
+    scale = 0.44
+    logo_w = 386 * scale
     lx = (w - logo_w) / 2
-    ly = (h - logo_h) / 2
+    ly = 36.0
+    stack_items = ["ADVPL", "TLPP", "SQL", "Angular", "PO UI"]
+    stack_svg = f'<tspan fill="{ACCENT}">  ·  </tspan>'.join(
+        f"<tspan>{esc(item)}</tspan>" for item in stack_items
+    )
     style = """
   .blob-a { animation: drift-a 14s ease-in-out infinite alternate; }
   .blob-b { animation: drift-b 18s ease-in-out infinite alternate; }
   .fade { animation: fade .9s ease-out both; }
+  .fade-2 { animation: fade .9s ease-out both .2s; }
   @keyframes drift-a { from { transform: translate(0,0); } to { transform: translate(70px,22px); } }
   @keyframes drift-b { from { transform: translate(0,0); } to { transform: translate(-80px,-18px); } }
   @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -79,8 +85,8 @@ def header() -> str:
   <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
     <path d="M32 0H0V32" fill="none" stroke="{BORDER}" stroke-opacity="0.16"/>
   </pattern>
-  <radialGradient id="goldAmbient" cx="50%" cy="50%" r="48%">
-    <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.18"/>
+  <radialGradient id="goldAmbient" cx="50%" cy="42%" r="50%">
+    <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.16"/>
     <stop offset="55%" stop-color="{ACCENT}" stop-opacity="0.04"/>
     <stop offset="100%" stop-color="{INK}" stop-opacity="0"/>
   </radialGradient>
@@ -95,16 +101,21 @@ def header() -> str:
   <rect width="{w}" height="{h}" fill="url(#grid)"/>
   <rect width="{w}" height="{h}" fill="url(#goldAmbient)"/>
   <g filter="url(#blur)">
-    <circle class="blob-a" cx="260" cy="40" r="105" fill="{ACCENT_DEEP}" opacity="0.20"/>
-    <circle class="blob-b" cx="640" cy="185" r="105" fill="{ACCENT}" opacity="0.16"/>
+    <circle class="blob-a" cx="250" cy="40" r="105" fill="{ACCENT_DEEP}" opacity="0.20"/>
+    <circle class="blob-b" cx="650" cy="190" r="105" fill="{ACCENT}" opacity="0.15"/>
   </g>
   <rect x="0" y="{h - 3}" width="{w}" height="3" fill="url(#bottomRule)"/>
 </g>
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{BORDER}" stroke-opacity="0.55"/>
 <g class="fade">
   {kmb_monogram(lx, ly, scale, primary_fill="#FFFFFF", accent_fill=ACCENT)}
+</g>
+<g class="fade-2">
+  <rect x="{(w - 76) / 2:.0f}" y="134" width="76" height="2.5" rx="1.25" fill="url(#line)"/>
+  <text x="{w / 2:.0f}" y="164" font-size="20" font-weight="700" fill="{MIST}" text-anchor="middle" letter-spacing="0.2">{esc(ROLE)}</text>
+  <text class="mono" x="{w / 2:.0f}" y="191" font-size="13" font-weight="500" fill="{MUTED}" text-anchor="middle" letter-spacing="1">{stack_svg}</text>
 </g>"""
-    return svg(w, h, body, f"{INITIALS} — {NAME}", style)
+    return svg(w, h, body, f"{INITIALS} — {ROLE}", style)
 
 
 def title(number: str, label: str) -> str:
